@@ -21,8 +21,10 @@ Planned work, in order:
 4. Apply the NIGHTSHIFT visual identity without compromising readability on the FM-1 display.
 5. Validate performance, memory use, sample handling, persistence, MIDI and installation/recovery on real hardware.
 
-## First source change
+## First source investigation
 
-The `FELUCCA_SLICE` compile-time switch in `firmware/src/core.h` is enabled on the NIGHTSHIFT branch. The upstream source already contains the SLICE engine and four factory presets; enabling the switch also exposes the engine name and its preset-bank entries through the existing conditional code.
+The upstream source already contains a substantial SLICE engine (`firmware/src/eng_slice.c`) and four factory presets. The engine, its engine-table entry, its preset names and its four preset-bank entries are all guarded by `FELUCCA_SLICE`.
 
-This is a source change only. It is **not** a tested firmware build. The required JieLi toolchain and AC79 SDK are needed to produce the installable `.fwsc` package. Run the repository's documented build and host tests before treating this change as verified.
+I tested the configuration change at source level and found that simply turning the switch on would also add new engine/preset renders to the regression suite and CPU baseline. Those expected results must be generated and reviewed before enabling it by default. The NIGHTSHIFT branch therefore deliberately keeps the upstream default unchanged for now; this avoids presenting an unverified configuration as a working firmware change.
+
+The next implementation step is to create a dedicated slice-enabled test/build path, generate and review its golden-render and CPU baselines, and only then enable the engine in the NIGHTSHIFT firmware configuration. No installable NIGHTSHIFT package has been built yet.
