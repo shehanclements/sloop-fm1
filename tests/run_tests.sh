@@ -167,6 +167,7 @@ run "SLICER: no clicks, timing, sync with the sequencer, STUT, cost, demos" "$OU
 
 # NIGHTSHIFT: exercise the optional SLICE engine in a separate host build. Keep the normal
 # firmware/test configuration unchanged until its render and target-CPU baselines are reviewed.
+python3 tools/gen_waves.py build/genwav
 python3 tests/slice_loop.py "$OUT/slice_loop"
 python3 tools/fm1_sample_upload.py build NIGHTSHIFT_TEST "$OUT/slice_loop" "$OUT/slice_loop.wav"
 $CC -O2 -w -DFELUCCA_SLICE=1 -Ibuild/gen -Ifirmware/src -o "$OUT/slice_test" tests/slice_test.c -lm
