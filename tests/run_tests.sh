@@ -164,6 +164,14 @@ run "project formats (FUN4 / FUN3 / FUN2 / FUN1 -> FUN5), capture / apply, autos
 $CC -O2 -w -Ibuild/gen -Ifirmware/src -o "$OUT/slicer_test" tests/slicer_test.c -lm
 mkdir -p build/slicer_demo
 run "SLICER: no clicks, timing, sync with the sequencer, STUT, cost, demos" "$OUT/slicer_test" build/slicer_demo
+
+# NIGHTSHIFT: exercise the optional SLICE engine in a separate host build. Keep the normal
+# firmware/test configuration unchanged until its render and target-CPU baselines are reviewed.
+python3 tests/slice_loop.py "$OUT/slice_loop"
+python3 tools/fm1_sample_upload.py build NIGHTSHIFT_TEST "$OUT/slice_loop" "$OUT/slice_loop.wav"
+$CC -O2 -w -DFELUCCA_SLICE=1 -Ibuild/gen -Ifirmware/src -o "$OUT/slice_test" tests/slice_test.c -lm
+mkdir -p "$OUT/slice_demo"
+run "NIGHTSHIFT SLICE: BREAK and user-sample detection, reverse, key mapping, modes and demos" "$OUT/slice_test" "$OUT/slice_loop" "$OUT/slice_demo"
 $CC -O2 -w -Ibuild/gen -Ifirmware/src -o "$OUT/fm6_test" tests/fm6_test.c -lm
 mkdir -p build/fm6_demo
 run "FM6: algorithms, envelopes, retrigger, DC, clipping, macros, patch formats, voices, the bank, demos" "$OUT/fm6_test" build/fm6_demo
