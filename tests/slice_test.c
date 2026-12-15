@@ -213,7 +213,8 @@ int main(int argc, char **argv)
     long n;
 
     /* 1 */
-    check("BREAK: build-time table == decoder states", !(bad = table_check(&SLC_BREAK)), "%u of %u differ", bad,
+    bad = table_check(&SLC_BREAK);
+    check("BREAK: build-time table == decoder states", !bad, "%u of %u differ", bad,
           SLC_GRID + SLC_BREAK.nauto);
 
     /* 2: the detector on BREAK (hits = its build-time AUTO table) */
