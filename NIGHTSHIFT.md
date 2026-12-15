@@ -21,29 +21,29 @@ Planned work, in order:
 4. Apply the NIGHTSHIFT visual identity without compromising readability on the FM-1 display.
 5. Validate performance, memory use, sample handling, persistence, MIDI and installation/recovery on real hardware.
 
-## Verified host-test progress (15 December 2026)
+## Verified development progress (15 December 2026)
 
-The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` completed successfully on the development branch (run 15, commit `f071dbac`). It compiled the optional engine with AddressSanitizer and UndefinedBehaviorSanitizer and completed every check without sanitizer diagnostics.
+The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` has passed on the development branch, including the target FM-1 build and the AddressSanitizer / UndefinedBehaviorSanitizer host test.
 
-Verified in that run:
+Verified SLICE behaviour:
 
 - Built-in BREAK onset table matches the decoder states (138 states).
-- Built-in BREAK onset detection: 10 detected onsets, 11 slices, no missed hits.
-- Uploaded USR1 sample loads and its slice table matches the decoder states.
-- USR1 AUTO detection: 20 detected onsets, no missed or extra hits.
-- Equal 4 / 8 / 16 / 32 divisions cover both sample sources exactly, including the final boundary.
+- BREAK and uploaded USR1 AUTO detection find the expected hits.
+- Equal 4 / 8 / 16 / 32 divisions cover both sources exactly, including the final boundary.
 - Reverse playback matches forward playback reversed, sample-for-sample.
-- Keyboard mapping, empty user slots, ONE / GATE / LOOP playback modes pass.
-- Ten demo WAVs render above the minimum level and without clipping.
+- Keyboard mapping, empty slots, ONE / GATE / LOOP playback modes pass.
+- Demo WAVs render above the minimum level without clipping.
+- The fourth user slot (USR4), stored at its separate flash address, is now included as a SLICE source; the host test copies a valid sample into the USR4 mirror, checks its decoder-state table and renders a sequenced USR4 demo.
 
-The run exposed undefined signed-left-shift operations in the SLICE output and shared audio mixer. Those operations were changed to equivalent multiplication; the successful sanitizer run above is after those fixes.
+The target build produces the FM-1 image and diagnostic artifacts. Its static DSP report still flags the sample renderer and slicer estimate for review; the ISR aggregate figure is not a meaningful per-sample cost because it includes the called render graph. The image build is not a substitute for real-device timing or flash validation.
 
-This is a host-side DSP verification only. It does not verify the FM-1 target build, real-time CPU budget, flash persistence, physical sample loading, display workflow, or hardware/flash-chip compatibility. `FELUCCA_SLICE` therefore remains disabled in the normal firmware configuration until target build and regression baselines are available.
+The NIGHTSHIFT neon palette has been added as an appended option, preserving the numbering of existing saved palettes. It can be selected from the device's COLOR menu.
 
-## First source investigation
+## Remaining release gates
 
-The upstream source already contains a substantial SLICE engine (`firmware/src/eng_slice.c`) and four factory presets. The engine, its engine-table entry, its preset names and its four preset-bank entries are all guarded by `FELUCCA_SLICE`.
+- Review and resolve the target DSP budget warnings with a trustworthy measurement or a more accurate static analysis.
+- Run the full host regression suite with SLICE enabled and review the golden-render / CPU baselines before enabling it in the standard configuration.
+- Check the FM-1 hardware revision and read the flash JEDEC ID before choosing an install package.
+- Verify physical sample upload, persistence, display workflow, MIDI, audio timing and recovery on the actual device.
 
-I tested the configuration change at source level and found that simply turning the switch on would also add new engine/preset renders to the regression suite and CPU baseline. Those expected results must be generated and reviewed before enabling it by default. The NIGHTSHIFT branch therefore deliberately keeps the upstream default unchanged for now; this avoids presenting an unverified configuration as a working firmware change.
-
-A dedicated host-test path has now been added to `tests/run_tests.sh`. It generates a deterministic drum loop, converts it to the same user-sample slot format used by the FM-1, compiles `tests/slice_test.c` with `FELUCCA_SLICE=1`, and checks BREAK/user-sample onset detection, decoder states, reverse playback, key mapping, playback modes and demo renders. This is source integration only: the test has not yet been executed in this environment. The separate slice-enabled render and target-CPU regression baselines still need to be generated and reviewed before enabling the engine in the NIGHTSHIFT firmware configuration. No installable NIGHTSHIFT package has been built yet.
+No installable NIGHTSHIFT package is being presented as ready until those checks pass.
