@@ -905,6 +905,9 @@ int main(int argc, char **argv)
             encs[panel.enc[EN_K1]] = 1; frame();      /* MONO -> NIGHT */
             encs[panel.enc[EN_K1]] = 1; frame();      /* NIGHT -> SUNSET */
             ok &= theme_on && pal[2] == th.c[2];
+            printf("NIGHT theme diagnostic: on=%u valid=%u palette=%u pal2=%04x expected2=%04x bg=%04x expectedbg=%04x te0=%04x expectedte0=%04x bit30=%u name=%s hi=%04x\n",
+                   theme_on, theme_valid, settings.palette, pal[2], th.c[2], C_BLACK, th.bg, TE_COL[0], th.trk[0],
+                   (unsigned)(lights_word() >> 30 & 1u), mi_value(MI_COLOR, &(uint16_t){0}), C_WHITE);
             theme_valid = 0;                          /* (gone: the editor removed it) */
             palette_set(settings.palette);
             ok &= pal[4] == PALETTES[settings.palette].c[4] && strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET");
