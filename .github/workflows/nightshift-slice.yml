@@ -110,6 +110,7 @@ jobs:
           GOLDEN_UPDATE: "1"
           BUDGET_UPDATE: "1"
           SKIP_CPU_VALGRIND: "1"
+          SOAK_MIN: "1"
         run: sh tests/run_tests.sh
 
       - name: Upload reviewed-baseline candidates
