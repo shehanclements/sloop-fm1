@@ -21,6 +21,25 @@ Planned work, in order:
 4. Apply the NIGHTSHIFT visual identity without compromising readability on the FM-1 display.
 5. Validate performance, memory use, sample handling, persistence, MIDI and installation/recovery on real hardware.
 
+## Verified host-test progress (15 December 2026)
+
+The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` completed successfully on the development branch (run 15, commit `f071dbac`). It compiled the optional engine with AddressSanitizer and UndefinedBehaviorSanitizer and completed every check without sanitizer diagnostics.
+
+Verified in that run:
+
+- Built-in BREAK onset table matches the decoder states (138 states).
+- Built-in BREAK onset detection: 10 detected onsets, 11 slices, no missed hits.
+- Uploaded USR1 sample loads and its slice table matches the decoder states.
+- USR1 AUTO detection: 20 detected onsets, no missed or extra hits.
+- Equal 4 / 8 / 16 / 32 divisions cover both sample sources exactly, including the final boundary.
+- Reverse playback matches forward playback reversed, sample-for-sample.
+- Keyboard mapping, empty user slots, ONE / GATE / LOOP playback modes pass.
+- Ten demo WAVs render above the minimum level and without clipping.
+
+The run exposed undefined signed-left-shift operations in the SLICE output and shared audio mixer. Those operations were changed to equivalent multiplication; the successful sanitizer run above is after those fixes.
+
+This is a host-side DSP verification only. It does not verify the FM-1 target build, real-time CPU budget, flash persistence, physical sample loading, display workflow, or hardware/flash-chip compatibility. `FELUCCA_SLICE` therefore remains disabled in the normal firmware configuration until target build and regression baselines are available.
+
 ## First source investigation
 
 The upstream source already contains a substantial SLICE engine (`firmware/src/eng_slice.c`) and four factory presets. The engine, its engine-table entry, its preset names and its four preset-bank entries are all guarded by `FELUCCA_SLICE`.
