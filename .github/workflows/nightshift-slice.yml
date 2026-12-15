@@ -18,6 +18,12 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Download target build inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: nightshift-fm1-target-build
+          path: build
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -60,10 +66,12 @@ jobs:
             build/felucca.sym
             build/target-budget.txt
             build/felucca.fwsc
+            build/loader/ota.bin
           if-no-files-found: error
           retention-days: 7
 
   slice-host-test:
+    needs: fm1-target-build
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -89,3 +97,24 @@ jobs:
         run: |
           cc -g -O1 -Wall -Wno-unused-function -fsanitize=address,undefined -fno-omit-frame-pointer -DFELUCCA_SLICE=1 -Ibuild/gen -Ifirmware/src -o build/host/slice_test tests/slice_test.c -lm
           ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 UBSAN_OPTIONS=print_stacktrace=1 build/host/slice_test build/host/slice_loop build/slice_demo
+
+      - name: Run full NIGHTSHIFT-enabled host regression
+        env:
+          NIGHTSHIFT_SLICE: "1"
+          GOLDEN_UPDATE: "1"
+          BUDGET_UPDATE: "1"
+          SKIP_CPU_VALGRIND: "1"
+        run: sh tests/run_tests.sh
+
+      - name: Upload reviewed-baseline candidates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightshift-host-regression-candidates
+          path: |
+            tests/nightshift_golden.txt
+            tests/nightshift_cpu_baseline.txt
+            tests/target_budget.txt
+            build/host/
+          if-no-files-found: warn
+          retention-days: 7
