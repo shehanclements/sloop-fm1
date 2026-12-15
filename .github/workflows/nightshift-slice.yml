@@ -82,6 +82,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Install host test dependency
+        run: python -m pip install Pillow
+
       - name: Generate host DSP headers and sample assets
         run: |
           mkdir -p build/gen build/genwav build/host build/slice_demo
