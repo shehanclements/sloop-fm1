@@ -18,12 +18,6 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Download target build inputs
-        uses: actions/download-artifact@v4
-        with:
-          name: nightshift-fm1-target-build
-          path: build
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -76,6 +70,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Download target build inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: nightshift-fm1-target-build
+          path: build
 
       - name: Set up Python
         uses: actions/setup-python@v5
