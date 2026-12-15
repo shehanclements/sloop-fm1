@@ -28,6 +28,7 @@ jobs:
           python3 tools/gen_tables.py build/gen/felucca_tables.h
           python3 tools/gen_fm6_patches.py build/gen/felucca_fm6.h
           python3 tools/gen_waves.py build/genwav
+          python3 tools/gen_samples.py build/gen/felucca_samples.h
           python3 tests/slice_loop.py build/host/slice_loop
           python3 tools/fm1_sample_upload.py build NIGHTSHIFT_TEST build/host/slice_loop build/host/slice_loop.wav
 
