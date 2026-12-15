@@ -3,7 +3,7 @@
 /* SLICE: a sample slicer, played from the keys and the sequencer. Felucca's own design.
  *
  * Material (SRC): the built-in BREAK (tools/gen_samples.py: one bar of 16ths at 120 BPM arranged
- * from Felucca's generated drums, stored after the SAMPLE sets) or a user slot USR1..3 (the same
+ * from Felucca's generated drums, stored after the SAMPLE sets) or a user slot USR1..4 (the same
  * slots as SAMPLE's, eng_sample.c), whose zones are played one after the other as one recording
  * (a zone that shares its data with an earlier one is skipped). An empty slot plays BREAK.
  *
@@ -32,7 +32,7 @@
  * over one block (0.7 ms).
  * Voice state: ph[0] position (reverse: position + 1), ph[1] fraction Q16, ph[2] slice end (reverse:
  * its start), s[0] predictor (reverse: window start), s[1] step index, s[2] / s[3] previous / current
- * sample, s[4] source | segment << 2 | reverse << 6 | slice << 8 | DIV << 16, s[5] DECAY level Q15,
+ * sample, s[4] source | segment << 3 | reverse << 7 | slice << 8 | DIV << 16, s[5] DECAY level Q15,
  * s[6] 0 to prime, 1 playing, 3 fading out, 2 ended, s[7] low-pass. */
 #define SLC_GRID 128u                /* grid points: decoder states at k * len / SLC_GRID */
 #define SLC_GRID_LOG2 7
@@ -63,7 +63,7 @@ static const char *const N_SLC_REV[] = {"OFF", "ON"};
 enum { SLC_ONE, SLC_GATE, SLC_LOOP };
 #define SLC_DIV_AUTO 4u
 
-/* source 0 = BREAK, 1..3 = USR1..3; 0 = no material (an empty or erased slot) */
+/* source 0 = BREAK, 1..4 = USR1..4; 0 = no material (an empty or erased slot) */
 static const slc_src_t *slc_get(uint32_t src)
 {
     if (!src)
