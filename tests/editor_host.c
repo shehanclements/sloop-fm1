@@ -21,6 +21,7 @@ static uint8_t nor[0x100000] __attribute__((aligned(4096)));
 #define main hostsim_main
 #include "hostsim.c"
 #undef main
+#include "../firmware/hal/fm1_flash_id.h"
 #include <assert.h>
 static uint16_t screen[240*240];
 static void lcd_sync(void) {}
