@@ -11,6 +11,46 @@ permissions:
   contents: read
 
 jobs:
+
+  fm1-target-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git make
+          python -m pip install Pillow
+
+      - name: Install JieLi pi32v2 toolchain
+        run: tools/get_toolchain.sh "$HOME/.jieli"
+
+      - name: Fetch JieLi AC79 SDK
+        run: |
+          git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+            https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$HOME/fw-AC79_AIoT_SDK"
+
+      - name: Build NIGHTSHIFT-enabled FM-1 firmware
+        run: FELUCCA_SLICE=1 ./build.sh
+
+      - name: Upload build outputs for review (not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightshift-fm1-target-build
+          path: |
+            build/felucca.bin
+            build/felucca.dis
+            build/felucca.fwsc
+          if-no-files-found: error
+          retention-days: 7
+
   slice-host-test:
     runs-on: ubuntu-latest
     steps:
