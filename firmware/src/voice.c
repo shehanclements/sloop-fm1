@@ -402,8 +402,17 @@ static void mono_play(track_t *t, uint32_t note, uint32_t vel, int retrig, int g
             int was_sounding = v->active && v->stage != 0;
             if ((!v->active || v->stage == 4u) && !voice_room(t, i > 0))
                 continue;                                   /* no room for this extra UNISON voice */
-            /* level: about the same sum for 8 or 4 voices at random phases */
-            voice_start(t, v, note, nv >= NVOICE ? vel * 36u / 100u : nv > 1u ? vel / 2u : vel, glide);
+            /* Oscillators start at spread phases, so the usual UNISON level is safe.
+             * SLICE is transient material: its voices intentionally start together, so divide
+             * their level by the voice count to avoid an 8-voice +18 dB stack. */
+            {
+                uint32_t level = nv >= NVOICE ? vel * 36u / 100u : nv > 1u ? vel / 2u : vel;
+#if FELUCCA_SLICE
+                if (nv > 1u && ENGINES[t->engine] == &ENG_SLICE)
+                    level = vel / nv;
+#endif
+                voice_start(t, v, note, level, glide);
+            }
             if (nv > 1u && i && !was_sounding) {   /* random start phases (SAMPLE: its start; not SLICE): */
                 static uint32_t seed = 0x1234567u;          /* in phase they stack, evenly spread they cancel */
                 seed = seed * 1664525u + 1013904223u;
