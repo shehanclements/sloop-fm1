@@ -271,6 +271,23 @@ int main(int argc, char **argv)
     printf("\n");
     check("USR2 / USR3: empty, no material", !slc_get(2) && !slc_get(3), 0);
 
+    /* Equal divisions must cover every source sample exactly, including the final boundary. */
+    {
+        uint32_t div, j, a, b, st, covered, bad_bounds = 0;
+        const slc_src_t *srcs[2] = {&SLC_BREAK, &slc_usr[0]};
+        for (i = 0; i < 2u; i++)
+            for (div = 0; div < SLC_DIV_AUTO; div++) {
+                covered = 0;
+                for (j = 0; j < slc_count(srcs[i], div); j++) {
+                    slc_bounds(srcs[i], div, j, &a, &b, &st);
+                    bad_bounds += b <= a || a != covered;
+                    covered = b;
+                }
+                bad_bounds += covered != srcs[i]->len;
+            }
+        check("DIV: 4 / 8 / 16 / 32 cover each source exactly", !bad_bounds, "%u boundary errors", bad_bounds);
+    }
+
     /* 3 */
     for (bad = 0, i = 0; i < 16u; i++)
         bad += rev_check(0, 2, i);
