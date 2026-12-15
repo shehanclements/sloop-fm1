@@ -30,7 +30,7 @@ jobs:
           python -m pip install Pillow
 
       - name: Install JieLi pi32v2 toolchain
-        run: tools/get_toolchain.sh "$HOME/.jieli"
+        run: sh tools/get_toolchain.sh "$HOME/.jieli"
 
       - name: Fetch JieLi AC79 SDK
         run: |
