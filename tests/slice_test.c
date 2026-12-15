@@ -237,7 +237,7 @@ int main(int argc, char **argv)
     snprintf(path, sizeof path, "%s.hdr", loop);
     n = load(path, host_slots, SMP_USER_DATA);
     snprintf(path, sizeof path, "%s.bin", loop);
-    n = n == (long)sizeof(smp_user_hdr_t) ? load(path, (uint8_t *)host_slots + SMP_USER_DATA, SMP_USER_SIZE - SMP_USER_DATA) : -1;
+    n = n == (long)SMP_USER_DATA ? load(path, (uint8_t *)host_slots + SMP_USER_DATA, SMP_USER_SIZE - SMP_USER_DATA) : -1;
     {
         FILE *f;
         double s;
