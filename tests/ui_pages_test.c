@@ -863,8 +863,10 @@ int main(int argc, char **argv)
             ok = settings.palette == 0u && !theme_on;
             settings.palette = 4; palette_set(4);
             theme = th; theme_valid = 1;
-            encs[panel.enc[EN_K1]] = 1; frame();      /* MONO -> SUNSET */
-            ok &= theme_on && settings.palette == 4u && pal[0] == th.c[0] && pal[4] == th.c[4] && C_BLACK == th.bg &&
+            encs[panel.enc[EN_K1]] = 1; frame();      /* MONO -> NIGHT */
+            ok &= !theme_on && settings.palette == 5u && pal[0] == PALETTES[5].c[0];
+            encs[panel.enc[EN_K1]] = 1; frame();      /* NIGHT -> SUNSET */
+            ok &= theme_on && settings.palette == 5u && pal[0] == th.c[0] && pal[4] == th.c[4] && C_BLACK == th.bg &&
                   TE_COL[0] == th.trk[0] && TE_COL[3] == th.trk[3] && TE_MID[1] == rgb565_scale(th.trk[1], 2, 3) &&
                   (lights_word() >> 30 & 1u) && !strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET") && C_WHITE == th.hi;
             ui.force = 1; frame(); ppm("menu-theme");
@@ -893,18 +895,22 @@ int main(int argc, char **argv)
             ui.menu = 1; ui.menu_sel = MI_COLOR; ui.force = 1; frame();
             lights_from_word(lights_word());
             ok &= theme_on == 1u;
-            encs[panel.enc[EN_K1]] = 1; frame();      /* SUNSET -> GREEN */
-            ok &= !theme_on && settings.palette == 0u && pal[4] == PALETTES[0].c[4] && TE_COL[0] == TE_COL_DEF[0] && C_BLACK == 0u &&
-                  C_WHITE == 0xFFFFu &&
-                  TE_DIM[2] == TE_DIM_DEF[2];
-            encs[panel.enc[EN_K1]] = -1; frame();     /* back: SUNSET */
+            encs[panel.enc[EN_K1]] = -1; frame();     /* SUNSET -> NIGHT */
+            ok &= !theme_on && settings.palette == 5u && pal[0] == PALETTES[5].c[0];
+            encs[panel.enc[EN_K1]] = -1; frame();     /* NIGHT -> MONO */
+            ok &= !theme_on && settings.palette == 4u && pal[4] == PALETTES[4].c[4];
+            encs[panel.enc[EN_K1]] = -1; frame();     /* MONO -> RED */
+            ok &= !theme_on && settings.palette == 3u && pal[4] == PALETTES[3].c[4];
+            encs[panel.enc[EN_K1]] = 1; frame();      /* back to MONO */
+            encs[panel.enc[EN_K1]] = 1; frame();      /* MONO -> NIGHT */
+            encs[panel.enc[EN_K1]] = 1; frame();      /* NIGHT -> SUNSET */
             ok &= theme_on && pal[2] == th.c[2];
             theme_valid = 0;                          /* (gone: the editor removed it) */
             palette_set(settings.palette);
             ok &= pal[4] == PALETTES[settings.palette].c[4] && strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET");
             theme_on = 0; settings.palette = pal0; palette_set(pal0);
             ui.menu_sel = MI_USB; ui.force = 1; frame();      /* (back to AUDIO) */
-            check(ok, "MENU > COLOR (2.7): your theme after MONO, by its name; its colours, background and the tracks'; bit 30");
+            check(ok, "MENU > COLOR (2.7): your theme after NIGHT, by its name; its colours, background and the tracks'; bit 30");
         }
         {   /* 2.7: the page counter counts the pages SELECT walks (SEQ: STEP 1/2, PATTERN 2/2; SONG not counted) */
             uint32_t n, k1, n1, k2, n2, k3 = 0, n3 = 0, menu0 = ui.menu, sel0 = ui.menu_sel;
