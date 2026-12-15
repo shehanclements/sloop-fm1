@@ -90,6 +90,8 @@ static uint32_t rev_check(uint32_t src, uint32_t div, uint32_t j)
     slc_dec_t d;
     uint32_t a, b, st, i, n, bad = 0;
     int32_t x;
+    if (!s || !s->len || !slc_count(s, div) || j >= slc_count(s, div))
+        return 1;                                   /* report a missing source as a test failure, never crash */
     slc_bounds(s, div, j, &a, &b, &st);
     slc_dec_at(&d, a, st);
     for (n = 0; d.pos < b && n < (1u << 18); n++)
