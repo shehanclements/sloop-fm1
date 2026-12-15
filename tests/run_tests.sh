@@ -27,6 +27,15 @@ cd "$(dirname "$0")/.."
 OUT=build/host
 mkdir -p "$OUT"
 CC="${CC:-cc} -O1 -Wall -Wno-unused-function"
+if [ "${NIGHTSHIFT_SLICE:-0}" = 1 ]; then
+    export FELUCCA_SLICE=1
+    CC="$CC -DFELUCCA_SLICE=1"
+    GOLDEN_FILE="${NIGHTSHIFT_GOLDEN_FILE:-tests/nightshift_golden.txt}"
+    CPU_FILE="${NIGHTSHIFT_CPU_FILE:-tests/nightshift_cpu_baseline.txt}"
+else
+    GOLDEN_FILE=tests/golden.txt
+    CPU_FILE=tests/cpu_baseline.txt
+fi
 fail=0
 run() { echo "== $1"; shift; "$@" || fail=1; }
 
@@ -191,7 +200,7 @@ $CC -O2 -w -Ibuild/gen -Ifirmware/src -o "$OUT/regress" tests/regress.c -lm
 # the CPU budget: counted by the kernel on macOS; elsewhere under callgrind when valgrind is there (exact, ~45 s;
 # SKIP_CPU_VALGRIND=1 to time instead, which is only a rough check)
 if [ -z "$SKIP_CPU_VALGRIND" ] && command -v valgrind >/dev/null 2>&1; then export CPU_VALGRIND=1; fi
-run "regression: golden renders, health, voices, CPU budget" "$OUT/regress" tests/golden.txt tests/cpu_baseline.txt
+run "regression: golden renders, health, voices, CPU budget" "$OUT/regress" "$GOLDEN_FILE" "$CPU_FILE"
 # SLICE (tests/slice_test.c) needs a FELUCCA_SLICE=1 build; the engine is not built by default
 
 run "regression: target cost of the render loops" python3 tests/target_budget.py \
