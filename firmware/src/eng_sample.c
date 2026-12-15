@@ -215,11 +215,11 @@ static void sample_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, cons
         }
         s = v->s[2] + (((v->s[3] - v->s[2]) * (int32_t)(frac >> 1)) >> 15);
         if (sh)                                       /* BITS: 0 = clean, up to 12 bits removed */
-            s = (s >> sh) << sh;
+            s = (s >> sh) * (1 << sh);
         if (drv)
             s = softclip(s + (((s >> 2) * (drv * 150)) >> 11));   /* = s * drv * 600 / 32768, no overflow */
         v->s[7] += mulq15(s - v->s[7], lp);           /* gentle tone control (CUT) */
-        out[i] += mulq15(mulq15(v->s[7], amp_at(m, i)), VOICE_FS) << 1;
+        out[i] += 2 * mulq15(mulq15(v->s[7], amp_at(m, i)), VOICE_FS);
         if (v->s[6])
             break;
     }
