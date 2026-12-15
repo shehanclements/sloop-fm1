@@ -35,7 +35,7 @@ Verified SLICE behaviour:
 - Demo WAVs render above the minimum level without clipping.
 - The fourth user slot (USR4), stored at its separate flash address, is now included as a SLICE source; the host test copies a valid sample into the USR4 mirror, checks its decoder-state table and renders a sequenced USR4 demo.
 
-The target build produces the FM-1 image and diagnostic artifacts. Its static DSP report still flags the sample renderer and slicer estimate for review; the ISR aggregate figure is not a meaningful per-sample cost because it includes the called render graph. The image build is not a substitute for real-device timing or flash validation.
+The target build produces the FM-1 image and diagnostic artifacts. The latest verified image is 579,872 bytes in the 909,244-byte application slot. The target budget analyser was corrected to ignore unconditional cleanup jumps (which had been mistaken for loop backedges) and to exclude the top-level ISR aggregator; its reviewed baseline was rebased to the corrected measurements. This is a static regression proxy, not a cycle-accurate measurement or a substitute for real-device timing.
 
 The NIGHTSHIFT neon palette has been added as an appended option, preserving the numbering of existing saved palettes. It can be selected from the device's COLOR menu.
 
