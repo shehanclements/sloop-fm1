@@ -235,9 +235,9 @@ int main(int argc, char **argv)
 
     /* 2: the user loop, through the slot image and smp_user_scan */
     snprintf(path, sizeof path, "%s.hdr", loop);
-    n = load(path, host_slots, SMP_USER_DATA);
+    n = load(path, host_slots, sizeof(smp_user_hdr_t));
     snprintf(path, sizeof path, "%s.bin", loop);
-    n = n == (long)SMP_USER_DATA ? load(path, (uint8_t *)host_slots + SMP_USER_DATA, SMP_USER_SIZE - SMP_USER_DATA) : -1;
+    n = n == (long)sizeof(smp_user_hdr_t) ? load(path, (uint8_t *)host_slots + SMP_USER_DATA, SMP_USER_SIZE - SMP_USER_DATA) : -1;
     {
         FILE *f;
         double s;
@@ -259,7 +259,8 @@ int main(int argc, char **argv)
     smp_user_scan(0);
     check("USR1: valid after smp_user_scan, slice table built", usr_nz[0] && slc_usr[0].len && slc_get(1) != 0,
           "%u zones, %u samples", usr_nz[0], slc_usr[0].len);
-    check("USR1: table == decoder states", !(bad = table_check(&slc_usr[0])), "%u differ", bad);
+    bad = table_check(&slc_usr[0]);
+    check("USR1: table == decoder states", !bad, "%u differ", bad);
     check("USR1: AUTO slices at the onsets (-6 .. +1 ms)", match(&slc_usr[0], hits, nh, 132, 22, msg, sizeof msg, &worst),
           "%s", msg);
     printf("slice: USR1 AUTO starts (ms):");
