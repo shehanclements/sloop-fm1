@@ -125,9 +125,10 @@ static void slc_bounds(const slc_src_t *s, uint32_t div, uint32_t j, uint32_t *a
 {
     if (div < SLC_DIV_AUTO) {
         uint32_t w = SLC_GRID >> (2u + div);
-        *a = slc_gpos(s, j * w);
-        *b = slc_gpos(s, (j + 1u) * w);
-        *st = s->grid[j * w];
+        uint32_t first = j * w, next = first + w;
+        *a = slc_gpos(s, first);
+        *b = next == SLC_GRID ? s->len : slc_gpos(s, next); /* grid stores 0..127, not the end sentinel */
+        *st = s->grid[first];
     } else {
         j = j < s->nauto ? j : s->nauto - 1u;
         *a = s->apos[j];
