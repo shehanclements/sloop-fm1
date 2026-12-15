@@ -271,6 +271,12 @@ int main(int argc, char **argv)
         printf(" %.1f", hits[i] * 1000.0 / 22050.0);
     printf("\n");
     check("USR2 / USR3: empty, no material", !slc_get(2) && !slc_get(3), 0);
+    /* USR4 is physically stored at a separate flash offset; the host mirror maps it as slot 3. */
+    memcpy((uint8_t *)host_slots + 3u * SMP_USER_SIZE, host_slots, SMP_USER_SIZE);
+    smp_user_scan(3);
+    check("USR4: separate flash slot loads and builds its slice table", usr_nz[3] && slc_usr[3].len && slc_get(4) != 0,
+          "%u zones, %u samples", usr_nz[3], slc_usr[3].len);
+    check("USR4: decoder-state table matches", !table_check(&slc_usr[3]), 0);
 
     /* Equal divisions must cover every source sample exactly, including the final boundary. */
     {
