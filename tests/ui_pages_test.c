@@ -870,9 +870,18 @@ int main(int argc, char **argv)
                    theme_on, settings.palette, pal[0], th.c[0], pal[4], th.c[4], C_BLACK, th.bg,
                    TE_COL[0], th.trk[0], TE_COL[3], th.trk[3], TE_MID[1], rgb565_scale(th.trk[1], 2, 3),
                    (unsigned)(lights_word() >> 30 & 1u), mi_value(MI_COLOR, &(uint16_t){0}), th.hi, RGB(255, 255, 160));
-            ok &= theme_on && settings.palette == 5u && pal[0] == th.c[0] && pal[4] == th.c[4] && C_BLACK == th.bg &&
-                  TE_COL[0] == th.trk[0] && TE_COL[3] == th.trk[3] && TE_MID[1] == rgb565_scale(th.trk[1], 2, 3) &&
-                  (lights_word() >> 30 & 1u) && !strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET") && th.hi == RGB(255, 255, 160);
+            {
+                unsigned mask = (theme_on != 0u) | ((settings.palette == 5u) << 1) |
+                    ((pal[0] == th.c[0]) << 2) | ((pal[4] == th.c[4]) << 3) |
+                    ((C_BLACK == th.bg) << 4) | ((TE_COL[0] == th.trk[0]) << 5) |
+                    ((TE_COL[3] == th.trk[3]) << 6) |
+                    ((TE_MID[1] == rgb565_scale(th.trk[1], 2, 3)) << 7) |
+                    (((lights_word() >> 30) & 1u) << 8) |
+                    ((!strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET")) << 9) |
+                    ((th.hi == RGB(255, 255, 160)) << 10);
+                printf("THEME MASK: %03x (expected 7ff)\\n", mask);
+                ok &= mask == 0x7ffu;
+            }
             ui.force = 1; frame(); ppm("menu-theme");
             ui.menu = 0; go_home(); ui.force = 1; frame(); frame(); ppm("tracks-theme");   /* (a page in the theme) */
             open_family(FAM_EDIT); ui.force = 1; frame(); frame(); ppm("edit-theme");
