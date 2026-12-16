@@ -284,7 +284,7 @@ UI_SMALL static void graph_chop(const track_t *t, uint16_t c)
     fmt_int(b, (int32_t)start + 1);
     cv_text(4, 96, &FONT_S, "START", C_GRAY);
     cv_text(43, 96, &FONT_S, b, C_WHITE);
-    cv_text(86, 96, &FONT_S, "C4 = SLICE 1", C_DIM);
+    cv_text(86, 96, &FONT_S, "C4 = START", C_DIM);
     cv_text(184, 96, &FONT_S, "USED", C_GRAY);
     {
         uint32_t total = 0;
@@ -294,7 +294,6 @@ UI_SMALL static void graph_chop(const track_t *t, uint16_t c)
     }
 #else
     (void)t; (void)c;
-    graph_big();
 #endif
 }
 
