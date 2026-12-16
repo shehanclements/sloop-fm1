@@ -2,7 +2,8 @@
 
 Last audited: 16 December 2026  
 Branch: `nightshift-development`  
-Audited commit: `5cc5e1530ce2a3c28bb1f9936623b59b7e31ad76`
+Latest verified CI run: [NIGHTSHIFT slice host test](https://github.com/shehanclements/sloop-fm1/actions/runs/49754488187)  
+Tested commit: `7607538abbe1d83224afd12461151716cba8eeac`
 
 This tracker measures progress toward the NIGHTSHIFT product brief, not the amount of upstream SLOOP/Felucca code present in the repository. Existing upstream capabilities are not counted as NIGHTSHIFT work unless NIGHTSHIFT-specific integration or validation is demonstrated.
 
@@ -17,22 +18,21 @@ This tracker measures progress toward the NIGHTSHIFT product brief, not the amou
 | NIGHTSHIFT bass and melody toolkit | 15 | 3 | Four original FM6 presets are integrated: NS SUB, NS REESE, NS GRIME and NS UKG STB. This is a starter bank, not yet a full bass-design macro or melody workflow. |
 | Genre-focused factory content | 10 | 4 | Eight SLICE starters and four original FM6 presets now cover initial Amen/jungle/UKG/DnB and bass/stab directions. A cohesive multi-genre kit, break, bass and melody library is not yet present. |
 | Visual identity and device UI | 10 | 6 | NIGHTSHIFT neon palette remains selectable; ABOUT and firmware version are branded NIGHTSHIFT; the boot splash now uses an original multicolour pixel-text logo. Most screens still use the upstream layout and need a cohesive NIGHTSHIFT UI pass. |
-| Software QA and performance | 10 | 6 | The target build and static DSP budget analysis pass on the latest completed build (app image 580,800 bytes of a 909,244-byte slot); the budget check is now a blocking CI step. The latest full host regression is still running. GOLDEN_UPDATE and BUDGET_UPDATE remain enabled, so approved baseline gating is still outstanding; static analysis is not cycle-accurate timing. |
+| Software QA and performance | 10 | 8 | Target build and blocking static DSP budget check pass (app image 581,312 bytes of a 909,244-byte slot). The full NIGHTSHIFT-enabled host regression now passes, including sanitizer-backed SLICE tests, web regression checks, and the committed golden-render, CPU and target-budget baselines. Playwright browser checks were skipped because Playwright is not installed; static analysis is not cycle-accurate hardware timing. |
 | Physical hardware validation and release readiness | 5 | 0 | No verified test on the user's exact FM-1 hardware revision, flash JEDEC ID, sample upload/persistence, live audio/MIDI timing, or recovery procedure. No install-ready release. |
-| **Total** | **100** | **54** | **54% weighted development progress; not 54% release readiness.** |
+| **Total** | **100** | **56** | **56% weighted development progress; not 56% release readiness.** |
 
 ## Verified CI evidence
 
-Latest completed target build: [NIGHTSHIFT slice host test #77](https://github.com/shehanclements/sloop-fm1/actions/runs/49711815807)  
-Commit: `694e02a08c5a7fbb090c5e79740bd4edba5afc01`  
-Result at last audit: target build and blocking static DSP budget check passed; SLICE tests passed under AddressSanitizer/UndefinedBehaviorSanitizer. Full host regression was still running when the reviewed-baseline changes were committed.
+Latest verified run: [NIGHTSHIFT slice host test](https://github.com/shehanclements/sloop-fm1/actions/runs/49754488187)  
+Commit: `7607538abbe1d83224afd12461151716cba8eeac`  
+Result: target build and blocking static DSP budget check passed; the complete NIGHTSHIFT-enabled host regression passed. SLICE tests passed under AddressSanitizer/UndefinedBehaviorSanitizer; web regression checks passed. Playwright browser checks were skipped because Playwright is not installed.
 
-The target image was 581,312 bytes in a 909,244-byte application slot. Static checks reported all monitored render paths within their configured budgets. This is a static regression proxy, not cycle-accurate hardware timing. The full host suite now uses committed NIGHTSHIFT-specific golden, CPU and target-budget baselines; it no longer regenerates baselines during normal CI. The default SLOOP target-budget baseline is kept separate from the optional SLICE build.
+The target image was 581,312 bytes in a 909,244-byte application slot. Static checks reported all monitored render paths within their configured budgets. This is a static regression proxy, not cycle-accurate hardware timing. The full host suite uses committed NIGHTSHIFT-specific golden, CPU and target-budget baselines; it does not regenerate baselines during normal CI. The default SLOOP target-budget baseline is kept separate from the optional SLICE build.
 
 ## Remaining work, in priority order
 
-1. Validate the static DSP budget model against real-device timing; the CI check is now blocking and uses a reviewed NIGHTSHIFT-specific baseline.
-2. Run the full suite against the newly committed NIGHTSHIFT golden-render, CPU and target-budget baselines; investigate any regressions.
+1. Validate the static DSP budget model against real-device timing; the CI check is blocking and uses a reviewed NIGHTSHIFT-specific baseline.
 3. Build the dedicated break workflow: sample load, onset preview/adjustment, slice audition, reorder/assign, quick pattern capture and pattern chaining; the current eight presets are only the starting point.
 4. Expand the four-patch NIGHTSHIFT FM6 starter bank into a complete bass/melody workflow and original genre-focused factory content.
 5. Apply a consistent NIGHTSHIFT visual identity across the actual device screens, not only the palette.
