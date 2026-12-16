@@ -160,7 +160,7 @@ static void fm6_set_patch(uint32_t tr, const uint8_t *v)
     fm6_pgen[tr]++;
 }
 
-/* PTCH value s -> its packed record (F1..F8; the bank, an empty slot: the init voice) */
+/* PTCH value s -> its packed record (F1..F12; the bank, an empty slot: the init voice) */
 static void fm6_slot_get(uint32_t s, uint8_t *pk)
 {
     if (s < FM6_NFACTORY)
@@ -361,7 +361,7 @@ static const char *const N_FM6_PATCH[] = {"F1", "F2", "F3", "F4", "F5", "F6", "F
                                           "B21", "B22", "B23", "B24", "B25", "B26", "B27", 0};
 _Static_assert(NELEM(N_FM6_PATCH) == FM6_NSLOT + 1u, "a PTCH name per slot");
 
-/* {ALG, FB, MLVL, MRAT, MEG, VMOD, DTUN, PTCH}: the factory patch F1..F8 as it is, DTUN on the pad. The ADSR
+/* {ALG, FB, MLVL, MRAT, MEG, VMOD, DTUN, PTCH}: the factory patch F1..F12 as it is, DTUN on the pad. The ADSR
  * does nothing on this engine (ownenv): kept at its defaults. Names as ui.c BANK[] lists them (by kind) */
 static const preset_t FM6_PRESETS[] = {
     {"TINE EP", {0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 127, 0}, 0, 0, FX(0, 45, 25, 35)},
