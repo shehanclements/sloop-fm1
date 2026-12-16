@@ -146,6 +146,37 @@ PATCHES = [
         op(ol=0),
         op(r=(99, 70, 35, 65), l=(99, 82, 0, 0), ol=78, fc=3, det=9),
         op(ol=0)], fb=1, lfs=35, lfd=20, lpmd=0, lpms=1)),
+    # NIGHTSHIFT expansion: original bass, wobble, lead and rave-stab voices.
+    ("NS WOBBLE", voice("NS WOBBLE", 5, [
+        op(r=(99, 92, 64, 99), l=(99, 88, 76, 0), ol=99, det=9),
+        op(r=(99, 78, 52, 99), l=(99, 92, 68, 0), ol=88, fc=2, det=8),
+        op(r=(99, 90, 62, 99), l=(99, 86, 74, 0), ol=96, det=10),
+        op(r=(99, 74, 48, 99), l=(99, 90, 66, 0), ol=84, fc=3, det=7),
+        op(r=(99, 88, 60, 99), l=(99, 84, 72, 0), ol=92, det=6),
+        op(r=(99, 70, 44, 99), l=(99, 88, 64, 0), ol=80, fc=2, det=9)],
+        fb=5, lfs=28, lfd=24, lpmd=7, lamd=18, lfw=4, lpms=5)),
+    ("NS RAVE", voice("NS RAVE", 32, [
+        op(r=(99, 82, 35, 68), l=(99, 94, 0, 0), ol=99, det=8),
+        op(ol=0),
+        op(r=(99, 78, 32, 65), l=(99, 90, 0, 0), ol=88, fc=2, det=7),
+        op(ol=0),
+        op(r=(99, 74, 30, 62), l=(99, 86, 0, 0), ol=82, fc=3, det=9),
+        op(ol=0)], fb=3, lfs=30, lfd=18, lpmd=2, lamd=8, lfw=4, lpms=4)),
+    ("NS LEAD", voice("NS LEAD", 5, [
+        op(r=(99, 84, 70, 99), l=(99, 92, 72, 0), ol=99, det=8),
+        op(r=(99, 66, 42, 99), l=(99, 88, 62, 0), ol=74, fc=2, det=7),
+        op(r=(99, 80, 66, 99), l=(99, 90, 70, 0), ol=92, det=10),
+        op(r=(99, 62, 38, 99), l=(99, 86, 58, 0), ol=68, fc=3, det=7),
+        op(ol=0), op(ol=0)],
+        fb=4, lfs=36, lfd=30, lpmd=3, lamd=12, lfw=4, lpms=3)),
+    ("NS REESE 2", voice("NS REESE 2", 5, [
+        op(r=(99, 99, 78, 99), l=(99, 90, 82, 0), ol=99, det=10),
+        op(r=(99, 99, 82, 99), l=(99, 86, 78, 0), ol=88, fc=1, det=7),
+        op(r=(99, 99, 80, 99), l=(99, 92, 84, 0), ol=94, det=9),
+        op(r=(99, 99, 84, 99), l=(99, 84, 76, 0), ol=80, fc=2, det=8),
+        op(r=(99, 99, 82, 99), l=(99, 88, 80, 0), ol=90, det=6),
+        op(r=(99, 99, 86, 99), l=(99, 82, 74, 0), ol=76, fc=1, det=9)],
+        fb=6, lfs=32, lfd=38, lpmd=4, lamd=10, lfw=4, lpms=4)),
 ]
 
 
