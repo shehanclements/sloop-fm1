@@ -1577,6 +1577,10 @@ function chopTests() {
   const grid = E.chopGrid(0, Math.round(R * 60 / 90 * 16), 90, 1);
   ok(grid.length === 16 && grid[1] === Math.round(R * 60 / 90) && E.chopEqual(100, 900, 4).join() === "100,300,500,700",
     "chop: grid (16 beats at 90 BPM) and equal parts");
+  ok(E.chopGrid(0, R, 0, 1).length === 0 && E.chopGrid(0, R, -90, 1).length === 0
+    && E.chopGrid(0, R, 90, 0).length === 0 && E.chopGrid(500, 100, 90, 1).length === 0
+    && E.chopGrid(0, R, NaN, 1).length === 0,
+    "chop: invalid tempo / division / range rejected without malformed grid");
   const list = E.chopList([10, 50, 400], 1000, 100);
   ok(list.map((c) => `${c.start}-${c.end}`).join() === "10-50,50-150,400-500", "chop: chops end at the next marker or the max length");
   const chops = E.chopList(hits, N), zones = E.chopZones(x, chops, 60, 0);
