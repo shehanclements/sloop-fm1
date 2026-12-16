@@ -407,7 +407,7 @@ static const preset_t SLICE_PRESETS[] = {
 };
 
 static const engine_t ENG_SLICE = {
-    "SLICE", {"SLCE", "PLAY"},
+    "SLICE", {"CHOP", "PLAY"},
     {
         {"SRC", F_ENUM, 0, 4, 0, N_SLC_SRC, 0},
         {"DIV", F_ENUM, 0, 4, 2, N_SLC_DIV, 0},
