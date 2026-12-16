@@ -21,9 +21,9 @@ Planned work, in order:
 4. Apply the NIGHTSHIFT visual identity without compromising readability on the FM-1 display.
 5. Validate performance, memory use, sample handling, persistence, MIDI and installation/recovery on real hardware.
 
-## Verified development progress (15 December 2026)
+## Verified development progress (16 December 2026)
 
-The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` has passed on the development branch, including the target FM-1 build and the AddressSanitizer / UndefinedBehaviorSanitizer host test.
+The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` has passed on the development branch at commit `143912692e42ab76b82d03c6e6d0952f50f5d08c`, including the target FM-1 build, static target DSP-budget gate, sanitizer-backed SLICE tests, and the complete NIGHTSHIFT-enabled host regression. The web regression passed, including the chop hit-detection, tap snapping, valid and invalid grid handling, slice export and slot-fit cases. Playwright browser checks remain skipped because Playwright is not installed.
 
 Verified SLICE behaviour:
 
@@ -35,7 +35,7 @@ Verified SLICE behaviour:
 - Demo WAVs render above the minimum level without clipping.
 - The fourth user slot (USR4), stored at its separate flash address, is now included as a SLICE source; the host test copies a valid sample into the USR4 mirror, checks its decoder-state table and renders a sequenced USR4 demo.
 
-The target build produces the FM-1 image and diagnostic artifacts. The latest verified image is 579,872 bytes in the 909,244-byte application slot. The target budget analyser was corrected to ignore unconditional cleanup jumps (which had been mistaken for loop backedges) and to exclude the top-level ISR aggregator; its reviewed baseline was rebased to the corrected measurements. This is a static regression proxy, not a cycle-accurate measurement or a substitute for real-device timing.
+The latest verified target build produces a 581,312-byte application image in the 909,244-byte application slot. The target budget analyser's NIGHTSHIFT-specific reviewed baseline passes for every monitored render path. This is a static regression proxy, not a cycle-accurate measurement or a substitute for real-device timing.
 
 The NIGHTSHIFT neon palette has been added as an appended option, preserving the numbering of existing saved palettes. It can be selected from the device's COLOR menu.
 
