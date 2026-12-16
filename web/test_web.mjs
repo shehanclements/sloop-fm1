@@ -1208,7 +1208,7 @@ async function editorCart() {
   "cart: preset slots: the first free ones, or from a slot; null when they do not fit");
   const base = Array.from({ length: info.pcount }, (_, i) => i % 3);
   const pr = E.fm6CartPreset(info, base, F.FACTORY_PK.length, 4, "  BRASS 1   "), pr0 = E.fm6CartPreset(info, base, F.FACTORY_PK.length, 0, "");
-  ok(pr.engine === 9 && pr.name === "BRASS 1" && pr.p.length === 71 && pr.p[info.pe0 + 7] === 12 && pr.p[info.pe0 + 6] === base[info.pe0 + 6]
+  ok(pr.engine === 9 && pr.name === "BRASS 1" && pr.p.length === 71 && pr.p[info.pe0 + 7] === F.FACTORY_PK.length + 4 && pr.p[info.pe0 + 6] === base[info.pe0 + 6]
     && pr.p[0] === base[0] && pr0.name === "FM6 B1" && pr0.p[info.pe0 + 7] === F.FACTORY_PK.length, "cart: a preset = FM6, the voice's name, PTCH = its B slot, the rest as given");
   const ul = await E.bank.list(rq);
   const free = E.fm6CartSlots(ul, 3, "free");
@@ -1219,7 +1219,7 @@ async function editorCart() {
   const u0 = await E.fm6CartPresets(rq, ups);
   const ul2 = await E.bank.list(rq), g2 = await E.bank.get(rq, info, free[2]);
   ok(u3 === 3 && u0 === 0 && free.every((s, i) => ul2.slots[s].used && ul2.slots[s].name === `CART ${i + 1}` && ul2.slots[s].engine === 9)
-    && g2.engine === 9 && g2.p[info.pe0 + 7] === 10 && ul.slots.filter((x) => x.used).every((x) => ul2.slots[x.slot].name === x.name),
+    && g2.engine === 9 && g2.p[info.pe0 + 7] === F.FACTORY_PK.length + 2 && ul.slots.filter((x) => x.used).every((x) => ul2.slots[x.slot].name === x.name),
   "cart: user presets CART 1-3 in the free slots (FM6, PTCH B1-B3), the others kept; refused while the song plays");
   done();
   const old = attachMock({ v8: true });
