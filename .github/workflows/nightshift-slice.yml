@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# Keep one authoritative validation run for the development branch.
+concurrency:
+  group: nightshift-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
 
   fm1-target-build:
