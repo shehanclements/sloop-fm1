@@ -119,6 +119,9 @@ jobs:
           cc -g -O1 -Wall -Wno-unused-function -fsanitize=address,undefined -fno-omit-frame-pointer -DFELUCCA_SLICE=1 -Ibuild/gen -Ifirmware/src -o build/host/slice_test tests/slice_test.c -lm
           ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 UBSAN_OPTIONS=print_stacktrace=1 build/host/slice_test build/host/slice_loop build/slice_demo
 
+      - name: Run web regression early
+        run: node web/test_web.mjs
+
       - name: Run full NIGHTSHIFT-enabled host regression
         env:
           NIGHTSHIFT_SLICE: "1"
