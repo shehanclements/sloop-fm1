@@ -866,6 +866,10 @@ int main(int argc, char **argv)
             encs[panel.enc[EN_K1]] = 1; frame();      /* MONO -> NIGHT */
             ok &= !theme_on && settings.palette == 5u && pal[0] == PALETTES[5].c[0];
             encs[panel.enc[EN_K1]] = 1; frame();      /* NIGHT -> SUNSET */
+            printf("THEME CHECK: on=%u palette=%u p0=%04x/%04x p4=%04x/%04x bg=%04x/%04x te0=%04x/%04x te3=%04x/%04x mid1=%04x/%04x bit30=%u name=%s hi=%04x/%04x\\n",
+                   theme_on, settings.palette, pal[0], th.c[0], pal[4], th.c[4], C_BLACK, th.bg,
+                   TE_COL[0], th.trk[0], TE_COL[3], th.trk[3], TE_MID[1], rgb565_scale(th.trk[1], 2, 3),
+                   (unsigned)(lights_word() >> 30 & 1u), mi_value(MI_COLOR, &(uint16_t){0}), th.hi, RGB(255, 255, 160));
             ok &= theme_on && settings.palette == 5u && pal[0] == th.c[0] && pal[4] == th.c[4] && C_BLACK == th.bg &&
                   TE_COL[0] == th.trk[0] && TE_COL[3] == th.trk[3] && TE_MID[1] == rgb565_scale(th.trk[1], 2, 3) &&
                   (lights_word() >> 30 & 1u) && !strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET") && th.hi == RGB(255, 255, 160);
