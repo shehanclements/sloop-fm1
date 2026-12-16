@@ -2126,6 +2126,7 @@ function chopSnap(x, nov, pos, win = 0.05) {
 
 /* markers every `beats` beats at bpm from start to end */
 function chopGrid(start, end, bpm, beats) {
+  if (![start, end, bpm, beats].every(Number.isFinite) || bpm <= 0 || beats <= 0 || end <= start) return [];
   const step = SMP.RATE * 60 / bpm * beats, out = [];
   for (let p = start; p < end - step * 0.25 && out.length < 64; p += step) out.push(Math.round(p));
   return out;
