@@ -236,7 +236,8 @@ UI_SMALL static void mi_set(uint32_t i, int32_t s)
     case MI_COLOR: {                                   /* both ways round; OCT+ the next. 2.7: your theme after MONO
                                                         * (the palette number stays the last built-in one: an older
                                                         * SLOOP shows that) */
-        uint32_t n = NPALETTES + (theme_valid ? 1u : 0u), at = theme_shown() ? NPALETTES : settings.palette % NPALETTES;
+        uint32_t count = theme_valid ? NPALETTES : NCLASSIC_PALETTES,
+                 n = count + (theme_valid ? 1u : 0u), at = theme_shown() ? NPALETTES : settings.palette % count;
         at = (at + (s < 0 ? n - 1u : 1u)) % n;
         theme_on = (uint8_t)(at == NPALETTES);
         if (!theme_on)
