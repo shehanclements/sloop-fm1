@@ -530,9 +530,22 @@ async function editorV9() {
     const arr = (name) => (new RegExp(`${name}\\[[^\\]]*\\](?:\\[[^\\]]*\\])?\\s*=\\s*\\{([\\s\\S]*?)\\};`).exec(h) || [])[1] || "";
     const nums = (x) => (x.match(/\d+/g) || []).map(Number);
     const fac = nums(arr("FM6_FACTORY"));
-    ok(js(nums(arr("FM6_INIT"))) === js(Array.from(F.INIT_PK)) && fac.length === F.FACTORY_PK.length * 128
-      && F.FACTORY_PK.every((pk, i) => js(Array.from(pk)) === js(fac.slice(i * 128, i * 128 + 128))),
-    "v9: the editor's init and factory patches == felucca_fm6.h");
+    const initMatch = js(nums(arr("FM6_INIT"))) === js(Array.from(F.INIT_PK));
+    const patchMatches = F.FACTORY_PK.map((pk, i) => js(Array.from(pk)) === js(fac.slice(i * 128, i * 128 + 128)));
+    if (!initMatch || fac.length !== F.FACTORY_PK.length * 128 || patchMatches.some((x) => !x)) {
+      console.log("  FM6 generated/editor diagnostics:", JSON.stringify({
+        initMatch, generatedBytes: fac.length, editorBytes: F.FACTORY_PK.length * 128,
+        patchMatches, firstDiffs: F.FACTORY_PK.map((pk, i) => {
+          const a = Array.from(pk), b = fac.slice(i * 128, i * 128 + 128);
+          const d = [];
+          for (let k = 0; k < Math.max(a.length, b.length) && d.length < 12; k++)
+            if (a[k] !== b[k]) d.push({ offset: k, editor: a[k], generated: b[k] });
+          return d.length ? { patch: i + 1, name: F.name(F.unpack(pk)), diffs: d } : null;
+        }).filter(Boolean)
+      }));
+    }
+    ok(initMatch && fac.length === F.FACTORY_PK.length * 128 && patchMatches.every(Boolean),
+      "v9: the editor's init and factory patches == felucca_fm6.h");
   }
   /* pack / unpack: every voice survives, every value into its range */
   let rt = true;
