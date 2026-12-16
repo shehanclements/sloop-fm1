@@ -761,7 +761,8 @@ static const struct { uint8_t kind, e; const char *name; } BANK[] = {
     {BK_FX, 3, "CHIP NOISE"},
 #if FELUCCA_SLICE
     {BK_FX, ENGI_SLICE, "BREAK 16"}, {BK_FX, ENGI_SLICE, "CHOP 8"}, {BK_FX, ENGI_SLICE, "REVERSE"},
-    {BK_FX, ENGI_SLICE, "USR SLICE"},
+    {BK_FX, ENGI_SLICE, "USR SLICE"}, {BK_FX, ENGI_SLICE, "AMEN AUTO"}, {BK_FX, ENGI_SLICE, "JUNGLE 32"},
+    {BK_FX, ENGI_SLICE, "UKG STUTTER"}, {BK_FX, ENGI_SLICE, "DNB ROLL"},
 #endif
 };
 #define NBANK (sizeof BANK / sizeof BANK[0])
