@@ -2,8 +2,8 @@
 
 Last audited: 16 December 2026  
 Branch: `nightshift-development`  
-Latest verified CI run: [NIGHTSHIFT slice host test](https://github.com/shehanclements/sloop-fm1/actions/runs/49754488187)  
-Tested commit: `7607538abbe1d83224afd12461151716cba8eeac`
+Latest verified CI run: [NIGHTSHIFT slice host test](https://github.com/shehanclements/sloop-fm1/actions/runs/49764051524)  
+Tested commit: `143912692e42ab76b82d03c6e6d0952f50f5d08c`
 
 This tracker measures progress toward the NIGHTSHIFT product brief, not the amount of upstream SLOOP/Felucca code present in the repository. Existing upstream capabilities are not counted as NIGHTSHIFT work unless NIGHTSHIFT-specific integration or validation is demonstrated.
 
@@ -24,8 +24,8 @@ This tracker measures progress toward the NIGHTSHIFT product brief, not the amou
 
 ## Verified CI evidence
 
-Latest verified run: [NIGHTSHIFT slice host test](https://github.com/shehanclements/sloop-fm1/actions/runs/49754488187)  
-Commit: `7607538abbe1d83224afd12461151716cba8eeac`  
+Latest verified run: [NIGHTSHIFT slice host test](https://github.com/shehanclements/sloop-fm1/actions/runs/49764051524)  
+Commit: `143912692e42ab76b82d03c6e6d0952f50f5d08c`  
 Result: target build and blocking static DSP budget check passed; the complete NIGHTSHIFT-enabled host regression passed. SLICE tests passed under AddressSanitizer/UndefinedBehaviorSanitizer; web regression checks passed. Playwright browser checks were skipped because Playwright is not installed.
 
 The target image was 581,312 bytes in a 909,244-byte application slot. Static checks reported all monitored render paths within their configured budgets. This is a static regression proxy, not cycle-accurate hardware timing. The full host suite uses committed NIGHTSHIFT-specific golden, CPU and target-budget baselines; it does not regenerate baselines during normal CI. The default SLOOP target-budget baseline is kept separate from the optional SLICE build.
