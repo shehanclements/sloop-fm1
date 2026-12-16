@@ -39,8 +39,17 @@ jobs:
 
       - name: Fetch JieLi AC79 SDK
         run: |
-          git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
-            https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$HOME/fw-AC79_AIoT_SDK"
+          for attempt in 1 2 3; do
+            rm -rf "$HOME/fw-AC79_AIoT_SDK"
+            if timeout 8m git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+              https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$HOME/fw-AC79_AIoT_SDK"; then
+              exit 0
+            fi
+            echo "AC79 SDK clone attempt $attempt failed; retrying"
+            sleep 5
+          done
+          echo "Unable to fetch the pinned AC79 SDK after three attempts"
+          exit 1
 
       - name: Stage package SDK resources for host tests
         run: |
