@@ -400,7 +400,7 @@ static const preset_t SLICE_PRESETS[] = {
     {"REVERSE", {0, 2, 0, -2, SLC_ONE, 1, 127, 100}, {0, 127, 127, 30}, 0, 0, FX(0, 0, 30, 30), PAT(11)},
     {"USR SLICE", {1, SLC_DIV_AUTO, 0, 0, SLC_ONE, 0, 127, 127}, {0, 127, 127, 30}, 0, 0, FX(0, 0, 0, 12), PAT(11)},
     /* NIGHTSHIFT genre starters: each is editable from the ordinary SLICE controls. */
-    {"AMEN AUTO", {0, SLC_DIV_AUTO, 0, 0, SLC_GATE, 0, 110, 120}, {0, 127, 127, 18}, 0, 0, FX(0, 0, 12, 18), PAT(9)},
+    {"AMEN AUTO", {1, SLC_DIV_AUTO, 0, 0, SLC_GATE, 0, 110, 120}, {0, 127, 127, 18}, 0, 0, FX(0, 0, 12, 18), PAT(9)},
     {"JUNGLE 32", {0, 3, 0, -5, SLC_ONE, 0, 127, 115}, {0, 127, 127, 24}, 0, 0, FX(0, 0, 18, 20), PAT(11)},
     {"UKG STUTTER", {0, 1, 0, 2, SLC_GATE, 0, 75, 100}, {0, 127, 127, 12}, 0, 0, FX(0, 0, 20, 16), PAT(10)},
     {"DNB ROLL", {0, 2, 0, 0, SLC_LOOP, 0, 127, 127}, {0, 127, 127, 24}, 0, 0, FX(0, 0, 15, 20), PAT(9)},
