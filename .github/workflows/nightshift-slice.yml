@@ -50,7 +50,7 @@ jobs:
       - name: Check target DSP budget and export map
         run: |
           set -o pipefail
-          python3 tests/target_budget.py build/felucca.dis | tee build/target-budget.txt || true
+          python3 tests/target_budget.py build/felucca.dis | tee build/target-budget.txt
           "$HOME/.jieli/toolchain/common/bin/objdump" -t build/felucca.elf > build/felucca.sym
           printf 'app.bin bytes: '
           wc -c < build/felucca.bin
