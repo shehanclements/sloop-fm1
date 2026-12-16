@@ -861,10 +861,12 @@ int main(int argc, char **argv)
             settings.palette = 4; theme_on = 0; palette_set(4);
             encs[panel.enc[EN_K1]] = 1; frame();      /* no theme: MONO -> GREEN, as ever */
             ok = settings.palette == 0u && !theme_on;
+            printf("THEME STAGE GREEN: ok=%d palette=%u on=%u\\n", ok, settings.palette, theme_on);
             settings.palette = 4; palette_set(4);
             theme = th; theme_valid = 1;
             encs[panel.enc[EN_K1]] = 1; frame();      /* MONO -> NIGHT */
             ok &= !theme_on && settings.palette == 5u && pal[0] == PALETTES[5].c[0];
+            printf("THEME STAGE NIGHT: ok=%d palette=%u on=%u p0=%04x expected=%04x\\n", ok, settings.palette, theme_on, pal[0], PALETTES[5].c[0]);
             encs[panel.enc[EN_K1]] = 1; frame();      /* NIGHT -> SUNSET */
             printf("THEME CHECK: on=%u palette=%u p0=%04x/%04x p4=%04x/%04x bg=%04x/%04x te0=%04x/%04x te3=%04x/%04x mid1=%04x/%04x bit30=%u name=%s hi=%04x/%04x\\n",
                    theme_on, settings.palette, pal[0], th.c[0], pal[4], th.c[4], C_BLACK, th.bg,
@@ -897,7 +899,7 @@ int main(int argc, char **argv)
                     l.c[k] = PALETTES[0].c[4 - k];
                 l.bg = 0xFFFFu, l.hi = 0u;
                 l.crc = st_crc32(&l, 36u);
-                ok &= theme_check(&l);
+                { int light_ok = theme_check(&l); printf("THEME STAGE LIGHT: valid=%d\\n", light_ok); ok &= light_ok; }
                 theme = l; palette_set(settings.palette);
                 ui.menu = 1; ui.menu_sel = MI_COLOR; ui.force = 1; frame(); ppm("menu-theme-light");
                 ui.menu = 0; go_home(); ui.force = 1; frame(); frame(); ppm("tracks-theme-light");
@@ -908,6 +910,7 @@ int main(int argc, char **argv)
             ui.menu = 1; ui.menu_sel = MI_COLOR; ui.force = 1; frame();
             lights_from_word(lights_word());
             ok &= theme_on == 1u;
+            printf("THEME STAGE RETURN: ok=%d on=%u\\n", ok, theme_on);
             encs[panel.enc[EN_K1]] = -1; frame();     /* SUNSET -> NIGHT */
             ok &= !theme_on && settings.palette == 5u && pal[0] == PALETTES[5].c[0];
             encs[panel.enc[EN_K1]] = -1; frame();     /* NIGHT -> MONO */
