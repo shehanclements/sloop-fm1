@@ -226,6 +226,78 @@ UI_SMALL static void graph_lfo(const track_t *t, uint16_t c)
     cv_line(0, 50, 239, 50, C_LINE);
 }
 
+/* NIGHTSHIFT CHOP: a compact slice map. Each cell is a playable key slice; its fill shows
+ * how often the current pattern uses it, and the white frame marks START. The notes remain
+ * ordinary sequencer notes, so moving a note to another slice is the reorder operation. */
+UI_SMALL static void graph_chop(const track_t *t, uint16_t c)
+{
+#if FELUCCA_SLICE
+    const slc_src_t *src;
+    uint8_t used[SLC_AUTO];
+    uint32_t source = (uint32_t)t->p[P_E0] & 7u, div = (uint32_t)clamp(t->p[P_E1], 0, SLC_DIV_AUTO);
+    uint32_t n, i, j, len, start;
+    char b[16], u[8];
+    const char *unit = "";
+    src = slc_get(source);
+    if (!src) {
+        source = 0;
+        src = slc_get(0);
+    }
+    if (!src || !src->len) {
+        cv_text(8, 28, &FONT_L, "NO BREAK", C_HI);
+        cv_text(8, 52, &FONT_S, "LOAD A USER SAMPLE", C_GRAY);
+        return;
+    }
+    n = slc_count(src, div);
+    if (!n) n = 1;
+    memset(used, 0, sizeof used);
+    len = (uint32_t)clamp(t->p[P_SLEN], 1, NSTEP);
+    start = (uint32_t)t->p[P_E2] % n;
+    for (i = 0; i < len; i++) {
+        const step_t *st = &t->step[i];
+        for (j = 0; j < st->n && j < 4u; j++) {
+            int32_t k = ((int32_t)st->note[j] - SLC_BASE - t->p[P_ROOT] + t->p[P_E2]) % (int32_t)n;
+            if (k < 0) k += (int32_t)n;
+            if (used[k] < 15u) used[k]++;
+        }
+    }
+    param_format(&ENGINES[ENGI_SLICE]->edit[0], (int32_t)source, b, &unit);
+    cv_text(4, 0, &FONT_S, "SOURCE", C_GRAY);
+    cv_text(52, 0, &FONT_S, b, C_WHITE);
+    param_format(&ENGINES[ENGI_SLICE]->edit[1], (int32_t)div, b, &unit);
+    cv_text(116, 0, &FONT_S, "DIV", C_GRAY);
+    cv_text(145, 0, &FONT_S, b, C_WHITE);
+    for (i = 0; i < n; i++) {
+        int32_t col = (int32_t)(i % 16u), row = (int32_t)(i / 16u);
+        int32_t x = 4 + col * 14, y = 17 + row * 38, h = used[i] ? 3 + (used[i] > 8u ? 8 : used[i]) * 2 : 2;
+        fmt_int(b, (int32_t)i + 1);
+        cv_rect(x, y, 12, 30, C_LINE);
+        cv_text(x + (i < 9u ? 4 : 1), y + 2, &FONT_S, b, used[i] ? c : C_DIM);
+        cv_rect(x + 2, y + 27 - h, 8, h, used[i] ? c : TE_G2);
+        if (i == start) {
+            cv_rect(x - 1, y - 1, 14, 1, C_WHITE);
+            cv_rect(x - 1, y + 30, 14, 1, C_WHITE);
+            cv_rect(x - 1, y - 1, 1, 32, C_WHITE);
+            cv_rect(x + 12, y - 1, 1, 32, C_WHITE);
+        }
+    }
+    fmt_int(b, (int32_t)start + 1);
+    cv_text(4, 96, &FONT_S, "START", C_GRAY);
+    cv_text(43, 96, &FONT_S, b, C_WHITE);
+    cv_text(86, 96, &FONT_S, "C4 = SLICE 1", C_DIM);
+    cv_text(184, 96, &FONT_S, "USED", C_GRAY);
+    {
+        uint32_t total = 0;
+        for (i = 0; i < n; i++) total += used[i];
+        fmt_int(b, (int32_t)total);
+        cv_text(216, 96, &FONT_S, b, C_WHITE);
+    }
+#else
+    (void)t; (void)c;
+    graph_big();
+#endif
+}
+
 UI_SMALL static void graph_steps(const track_t *t, uint16_t c)
 {
     uint32_t i, len = (uint32_t)t->p[P_SLEN];
@@ -446,7 +518,7 @@ UI_SMALL static uint32_t graph_signature(void)
     if (pg->graph == GR_SLOTS)                       /* (a checksum over each slot) */
         for (i = 0; i < 4u; i++)
             h ^= (uint32_t)project_used(i) << (20u + i);
-    if (pg->graph == GR_STEPS || pg->graph == GR_ROLL) {
+    if (pg->graph == GR_STEPS || pg->graph == GR_ROLL || pg->graph == GR_CHOP) {
         uint32_t ph = song.playing ? t->seq_idx : 0xFFFFu;
         if (pg->graph == GR_ROLL)                    /* (2.7.2 NOTES: the note under edit, the zoom, the sheet) */
             h ^= ui.note_k * 104729u + ui.zoom * 7u + ui.sheet * 977u + (uint32_t)t->micro[ui.cursor] * 31337u +
@@ -765,6 +837,16 @@ UI_SMALL static void draw_graph(void)
             break;
         case GR_LFO:
             graph_lfo(t, c);
+            break;
+        case GR_CHOP:
+#if FELUCCA_SLICE
+            if (TSEL->eng_req % NENGINES == ENGI_SLICE)
+                graph_chop(t, c);
+            else
+                graph_big();
+#else
+            graph_big();
+#endif
             break;
         case GR_STEPS:
             graph_steps(t, c);
