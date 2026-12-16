@@ -33,11 +33,11 @@ The target image was 581,312 bytes in a 909,244-byte application slot. Static ch
 ## Remaining work, in priority order
 
 1. Validate the static DSP budget model against real-device timing; the CI check is blocking and uses a reviewed NIGHTSHIFT-specific baseline.
-3. Build the dedicated break workflow: sample load, onset preview/adjustment, slice audition, reorder/assign, quick pattern capture and pattern chaining; the current eight presets are only the starting point.
-4. Expand the four-patch NIGHTSHIFT FM6 starter bank into a complete bass/melody workflow and original genre-focused factory content.
-5. Apply a consistent NIGHTSHIFT visual identity across the actual device screens, not only the palette.
-6. Test on the target FM-1: hardware revision, flash JEDEC ID, sample upload and persistence, controls/display, MIDI, audio timing, memory/performance, and recovery.
-7. Only after all gates pass, prepare and label a hardware-matched install package.
+2. Build the dedicated break workflow: sample load, onset preview/adjustment, slice audition, reorder/assign, quick pattern capture and pattern chaining; the current eight presets are only the starting point.
+3. Expand the four-patch NIGHTSHIFT FM6 starter bank into a complete bass/melody workflow and original genre-focused factory content.
+4. Apply a consistent NIGHTSHIFT visual identity across the actual device screens, not only the palette.
+5. Test on the target FM-1: hardware revision, flash JEDEC ID, sample upload and persistence, controls/display, MIDI, audio timing, memory/performance, and recovery.
+6. Only after all gates pass, prepare and label a hardware-matched install package.
 
 ## Scoring rules
 
