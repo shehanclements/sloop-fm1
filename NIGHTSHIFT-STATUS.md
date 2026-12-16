@@ -2,7 +2,7 @@
 
 Last audited: 16 December 2026  
 Branch: `nightshift-development`  
-Audited commit: `733e108f72d1e8cb0b1e03d02544250ed0a2a54b`
+Audited commit: `136b1813d44d471c4722dbd8f6b132a1a7a14f6c`
 
 This tracker measures progress toward the NIGHTSHIFT product brief, not the amount of upstream SLOOP/Felucca code present in the repository. Existing upstream capabilities are not counted as NIGHTSHIFT work unless NIGHTSHIFT-specific integration or validation is demonstrated.
 
@@ -12,29 +12,31 @@ This tracker measures progress toward the NIGHTSHIFT product brief, not the amou
 |---|---:|---:|---|
 | Development foundation and branch safety | 5 | 5 | Dedicated development branch; upstream `main` remains separate; GPL and third-party notices retained; reproducible CI build workflow exists. |
 | SLICE engine and sample-source integration | 15 | 15 | BREAK and USR1–USR4 sources; AUTO and equal divisions; reverse playback; ONE/GATE/LOOP; source scanning outside audio ISR; target build and sanitizer-backed engine tests pass. |
-| Breakbeat workflow and controls | 20 | 8 | SLICE is selectable as an engine with SRC/DIV/START/PTCH/MODE/REV/DCAY/TONE controls and four starter presets (BREAK 16, CHOP 8, REVERSE, USR SLICE). The dedicated fast chop/reorder/preview workflow is not complete. |
+| Breakbeat workflow and controls | 20 | 10 | SLICE has SRC/DIV/START/PTCH/MODE/REV/DCAY/TONE controls and eight starter presets, including AMEN AUTO, JUNGLE 32, UKG STUTTER and DNB ROLL. The dedicated fast chop/reorder/preview workflow is not complete. |
 | Sequencing and song workflow specific to NIGHTSHIFT | 10 | 3 | Slices can be triggered by keys and sequenced; the USR4 test renders a sequenced demo. No NIGHTSHIFT-specific pattern-chain/song workflow has been demonstrated beyond the inherited SLOOP foundation. |
-| NIGHTSHIFT bass and melody toolkit | 15 | 0 | No NIGHTSHIFT-specific Reese/growl/wobble bass design workflow, macro system, or genre patch bank verified yet. Existing upstream synth engines are not counted as new NIGHTSHIFT work. |
-| Genre-focused factory content | 10 | 1 | Four SLICE starter presets exist. A cohesive grime/UKG/jungle/DnB/techno kit, break, bass and melody library is not yet present. |
-| Visual identity and device UI | 10 | 3 | Neon palette is selectable in COLOR menu and preserves prior palette indices. Most screens and product identity still use the upstream SLOOP presentation; a cohesive NIGHTSHIFT UI pass remains. |
-| Software QA and performance | 10 | 5 | Latest GitHub Actions run passed the target build, SLICE tests under ASan/UBSan, and the NIGHTSHIFT-enabled host regression job. Important qualification: that run used GOLDEN_UPDATE and BUDGET_UPDATE, so it generated baseline candidates rather than proving those candidates had been independently reviewed and accepted. The target DSP budget step is currently non-blocking (`|| true`); warnings remain a gate. |
+| NIGHTSHIFT bass and melody toolkit | 15 | 3 | Four original FM6 presets are integrated: NS SUB, NS REESE, NS GRIME and NS UKG STB. This is a starter bank, not yet a full bass-design macro or melody workflow. |
+| Genre-focused factory content | 10 | 4 | Eight SLICE starters and four original FM6 presets now cover initial Amen/jungle/UKG/DnB and bass/stab directions. A cohesive multi-genre kit, break, bass and melody library is not yet present. |
+| Visual identity and device UI | 10 | 4 | Neon palette remains selectable and preserves saved palette indices; the ABOUT screen now displays NIGHTSHIFT. Most screens still use the upstream layout and need a cohesive NIGHTSHIFT UI pass. |
+| Software QA and performance | 10 | 6 | The target build and static DSP budget analysis pass on the latest completed build (app image 580,800 bytes of a 909,244-byte slot); the budget check is now a blocking CI step. The latest full host regression is still running. GOLDEN_UPDATE and BUDGET_UPDATE remain enabled, so approved baseline gating is still outstanding; static analysis is not cycle-accurate timing. |
 | Physical hardware validation and release readiness | 5 | 0 | No verified test on the user's exact FM-1 hardware revision, flash JEDEC ID, sample upload/persistence, live audio/MIDI timing, or recovery procedure. No install-ready release. |
-| **Total** | **100** | **40** | **40% weighted development progress; not 40% release readiness.** |
+| **Total** | **100** | **50** | **50% weighted development progress; not 50% release readiness.** |
 
 ## Verified CI evidence
 
-Latest audited run: [NIGHTSHIFT slice host test #57](https://github.com/shehanclements/sloop-fm1/actions/runs/49695957618)  
-Commit: `733e108f72d1e8cb0b1e03d02544250ed0a2a54b`  
-Result: both `fm1-target-build` and `slice-host-test` jobs completed successfully.
+Latest completed target build: [NIGHTSHIFT slice host test #65](https://github.com/shehanclements/sloop-fm1/actions/runs/49709584881)  
+Commit: `0e75baa9df584e20e906b629acfd26de60fa43d4`  
+Result: target firmware build and blocking static DSP budget check passed; the host regression job is queued.
 
-The workflow built NIGHTSHIFT-enabled FM-1 firmware using the JieLi pi32v2 toolchain and AC79 SDK, ran SLICE engine tests with AddressSanitizer/UndefinedBehaviorSanitizer, and ran the NIGHTSHIFT-enabled host regression suite. Build and test artifacts were uploaded for review, explicitly not as a release.
+The build used the JieLi pi32v2 toolchain and AC79 SDK. Static checks report all monitored render paths within their configured budgets. The application image is 580,800 bytes in a 909,244-byte application slot. This is a static regression proxy, not cycle-accurate device timing. Build artifacts are review-only, not a release.
+
+Earlier run #63 also passed the target build after the NIGHTSHIFT ABOUT-screen change; its full host regression remains in progress. The latest FM6 patch-name and CI-concurrency changes are being validated by the current workflow run.
 
 ## Remaining work, in priority order
 
-1. Review target DSP budget output and remove the non-blocking budget bypass only when the checks are trustworthy and passing.
+1. Review and approve the static DSP budget model against real-device timing; the CI budget check is now blocking.
 2. Review and commit approved NIGHTSHIFT golden-render and CPU baselines; rerun regression without baseline-update flags.
-3. Build the dedicated break workflow: sample load, onset preview/adjustment, slice audition, reorder/assign, quick pattern capture and pattern chaining.
-4. Build the NIGHTSHIFT bass/melody workflow and original genre-focused factory content.
+3. Build the dedicated break workflow: sample load, onset preview/adjustment, slice audition, reorder/assign, quick pattern capture and pattern chaining; the current eight presets are only the starting point.
+4. Expand the four-patch NIGHTSHIFT FM6 starter bank into a complete bass/melody workflow and original genre-focused factory content.
 5. Apply a consistent NIGHTSHIFT visual identity across the actual device screens, not only the palette.
 6. Test on the target FM-1: hardware revision, flash JEDEC ID, sample upload and persistence, controls/display, MIDI, audio timing, memory/performance, and recovery.
 7. Only after all gates pass, prepare and label a hardware-matched install package.
