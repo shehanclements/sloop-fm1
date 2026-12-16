@@ -55,7 +55,7 @@ jobs:
       - name: Check target DSP budget and export map
         run: |
           set -o pipefail
-          python3 tests/target_budget.py build/felucca.dis | tee build/target-budget.txt
+          FELUCCA_SLICE=1 python3 tests/target_budget.py build/felucca.dis tests/nightshift_target_budget.txt | tee build/target-budget.txt
           "$HOME/.jieli/toolchain/common/bin/objdump" -t build/felucca.elf > build/felucca.sym
           printf 'app.bin bytes: '
           wc -c < build/felucca.bin
@@ -122,22 +122,20 @@ jobs:
       - name: Run full NIGHTSHIFT-enabled host regression
         env:
           NIGHTSHIFT_SLICE: "1"
-          GOLDEN_UPDATE: "1"
-          BUDGET_UPDATE: "1"
           SKIP_CPU_VALGRIND: "1"
           AC79_SDK: "build/sdk"
           SOAK_MIN: "1"
         run: sh tests/run_tests.sh
 
-      - name: Upload reviewed-baseline candidates
+      - name: Upload host regression diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nightshift-host-regression-candidates
+          name: nightshift-host-regression-results
           path: |
             tests/nightshift_golden.txt
             tests/nightshift_cpu_baseline.txt
-            tests/target_budget.txt
+            tests/nightshift_target_budget.txt
             build/host/
           if-no-files-found: warn
           retention-days: 7

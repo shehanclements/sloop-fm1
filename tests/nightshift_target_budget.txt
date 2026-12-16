@@ -1,0 +1,20 @@
+# NIGHTSHIFT target cost budget: instructions in conditional-backedge loops, x4 per nesting level, divides x9.
+# Static code-analysis gate (+10% tolerance); not cycle-accurate hardware timing.
+analog_render 130
+digital_render 118
+phase_render 57
+lofi_render 119
+sample_render 106
+formant_render 212
+trio_render 209
+trio_pass 104
+drawbar_render 238
+drawbar_block 88
+grain_render 1049
+grain_block 95
+slicer_track 957
+drums_mix 2436
+fm6_op_run 42
+fm6_op_fb 17
+fm6_render 227
+slice_render 237

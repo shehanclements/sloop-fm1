@@ -19,4 +19,3 @@ drums_mix 2436
 fm6_op_run 42
 fm6_op_fb 17
 fm6_render 227
-slice_render 237

@@ -32,9 +32,11 @@ if [ "${NIGHTSHIFT_SLICE:-0}" = 1 ]; then
     CC="$CC -DFELUCCA_SLICE=1"
     GOLDEN_FILE="${NIGHTSHIFT_GOLDEN_FILE:-tests/nightshift_golden.txt}"
     CPU_FILE="${NIGHTSHIFT_CPU_FILE:-tests/nightshift_cpu_baseline.txt}"
+    TARGET_BUDGET_FILE="${NIGHTSHIFT_TARGET_BUDGET_FILE:-tests/nightshift_target_budget.txt}"
 else
     GOLDEN_FILE=tests/golden.txt
     CPU_FILE=tests/cpu_baseline.txt
+    TARGET_BUDGET_FILE=tests/target_budget.txt
 fi
 fail=0
 run() { echo "== $1"; shift; "$@" || fail=1; }
@@ -204,7 +206,7 @@ run "regression: golden renders, health, voices, CPU budget" "$OUT/regress" "$GO
 # SLICE (tests/slice_test.c) needs a FELUCCA_SLICE=1 build; the engine is not built by default
 
 run "regression: target cost of the render loops" python3 tests/target_budget.py \
-    build/felucca.dis tests/target_budget.txt
+    build/felucca.dis "$TARGET_BUDGET_FILE"
 # the render split over the two cores (fx.c mix_units): the golden renders and tests/mix_split_test.c (three
 # FORMANT, FM6 or PHYS parts, S&H LFOs, mutes, the drums through the SLICER and the FILTER, the metronome: every
 # split of the units against none) under every mode of the host double of core 1, and under ThreadSanitizer

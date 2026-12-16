@@ -236,7 +236,7 @@ UI_SMALL static void graph_chop(const track_t *t, uint16_t c)
     uint8_t used[SLC_AUTO];
     uint32_t source = (uint32_t)t->p[P_E0] & 7u, div = (uint32_t)clamp(t->p[P_E1], 0, SLC_DIV_AUTO);
     uint32_t n, i, j, len, start, focus;
-    char b[16], u[8];
+    char b[16];
     const char *unit = "";
     src = slc_get(source);
     if (!src) {

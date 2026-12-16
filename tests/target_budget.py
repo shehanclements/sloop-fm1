@@ -17,7 +17,9 @@ import sys
 FUNCS = ["analog_render", "digital_render", "phase_render", "lofi_render", "sample_render", "formant_render",
          "trio_render", "trio_pass", "drawbar_render", "drawbar_block",
          "grain_render", "grain_block", "slicer_track", "drums_mix",
-         "fm6_op_run", "fm6_op_fb", "fm6_render", "slice_render"]
+         "fm6_op_run", "fm6_op_fb", "fm6_render"]
+if os.environ.get("FELUCCA_SLICE") == "1":
+    FUNCS.append("slice_render")
 TOL = 0.10
 DIV_W = 8
 NEST = 4
