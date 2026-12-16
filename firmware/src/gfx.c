@@ -53,6 +53,7 @@ static const palette_t PALETTES[] = {
     {"NIGHT", {RGB(12, 8, 34), RGB(34, 18, 76), RGB(82, 34, 142), RGB(176, 58, 190), RGB(255, 104, 194)}},
 };
 #define NPALETTES (sizeof(PALETTES) / sizeof(PALETTES[0]))
+#define NCLASSIC_PALETTES 5u       /* legacy palette cycle: GREEN, AMBER, CYAN, RED, MONO */
 static uint16_t pal[5];
 #define C_LINE pal[0]                /* 1 rules, separators */
 #define C_DIM pal[1]                 /* 2 inactive, empty steps, units */
