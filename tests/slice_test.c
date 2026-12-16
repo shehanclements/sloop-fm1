@@ -396,6 +396,7 @@ int main(int argc, char **argv)
             {"usr_loop_auto_in_order.wav", 3, 96, 16, 2, SLICES, 1, -1},
             {"usr_loop_auto_resequenced.wav", 3, 96, 32, 4, USR, 1, -1},
             {"usr4_loop_auto_resequenced.wav", 3, 96, 32, 4, USR, 4, -1},
+            {"amen_auto_usr1.wav", 4, 96, 32, 4, USR, -1, -1},     /* NIGHTSHIFT: factory AMEN AUTO on USR1 */
             {"usr_loop_16_resequenced.wav", 0, 96, 32, 4, USR, 1, 2},
         };
         int df = 0;
