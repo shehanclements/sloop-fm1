@@ -572,15 +572,15 @@ async function editorV9() {
   const info = E.parse[C.INFO](await rq(E.req.info()));
   ok(info.proto === 12 && info.nengines === 12 && info.engines[9] === "FM6", "v9: INFO ends with 12 (v12 includes v9), FM6 is engine 9");
   const L = E.parse[C.FM6_LIST](await rq(E.req.fm6List()));
-  if (!(L.factory === 8 && L.bank === 27 && L.slots.length === 35)) console.log("  FM6_LIST", L.factory, L.bank, L.slots.length, js(L.slots.slice(0, 10)));
-  ok(L.factory === 8 && L.bank === 27 && L.slots.length === 35 && L.slots[0].used, "v9: FM6_LIST: 8 factory patches, 27 bank slots");
+  if (!(L.factory === F.FACTORY_PK.length && L.bank === 27 && L.slots.length === F.FACTORY_PK.length + 27)) console.log("  FM6_LIST", L.factory, L.bank, L.slots.length, js(L.slots.slice(0, 10)));
+  ok(L.factory === F.FACTORY_PK.length && L.bank === 27 && L.slots.length === F.FACTORY_PK.length + 27 && L.slots[0].used, "v9: FM6_LIST: factory patches, 27 bank slots");
   const mine = F.factory(3); F.setName(mine, "MY BELL");
   let r = E.parse[C.FM6_PUT](await rq(E.req.fm6Put(F.TARGET.TRACK, 1, F.pack(mine))));
   const g = E.parse[C.FM6_GET](await rq(E.req.fm6Get(F.TARGET.TRACK, 1)));
   ok(r.rc === 0 && g.rc === 0 && F.name(F.unpack(g.packed)).trim() === "MY BELL", "v9: FM6_PUT to track 2, FM6_GET reads it back");
   r = E.parse[C.FM6_PUT](await rq(E.req.fm6Put(F.TARGET.BANK, 4, F.pack(mine)), { timeout: 3000 }));
   const L2 = E.parse[C.FM6_LIST](await rq(E.req.fm6List()));
-  ok(r.rc === 0 && L2.slots[8 + 4].used && L2.slots[8 + 4].name.trim() === "MY BELL", "v9: stored in bank slot B5, listed by name");
+  ok(r.rc === 0 && L2.slots[F.FACTORY_PK.length + 4].used && L2.slots[F.FACTORY_PK.length + 4].name.trim() === "MY BELL", "v9: stored in bank slot B5, listed by name");
   m.sim.play(true);
   r = E.parse[C.FM6_PUT](await rq(E.req.fm6Put(F.TARGET.BANK, 5, F.pack(mine)), { timeout: 3000 }));
   const re = E.parse[C.FM6_ERASE](await rq(E.req.fm6Erase(4), { timeout: 3000 }));
@@ -1183,20 +1183,20 @@ async function editorCart() {
   m.sim.play(true);
   const r3 = await E.fm6CartWrite(rq, packs);
   let L = E.parse[C.FM6_LIST](await rq(E.req.fm6List()));
-  ok(r3 === 3 && L.slots[8 + 1].name.trim() === "MY BELL" && L.slots[8].name.trim() === "MY TINES", "cart: while the song plays: rc 3, the bank unchanged");
+  ok(r3 === 3 && L.slots[F.FACTORY_PK.length + 1].name.trim() === "MY BELL" && L.slots[F.FACTORY_PK.length].name.trim() === "MY TINES", "cart: while the song plays: rc 3, the bank unchanged");
   m.sim.play(false);
   const p0 = sent[C.BK_PUT] || 0, r0 = await E.fm6CartWrite(rq, packs), puts = sent[C.BK_PUT] - p0;
   L = E.parse[C.FM6_LIST](await rq(E.req.fm6List()));
   const g = E.parse[C.FM6_GET](await rq(E.req.fm6Get(F.TARGET.BANK, 2)));
-  ok(r0 === 0 && L.slots.slice(8, 11).map((x) => x.name.trim()).join() === "CART 1,CART 2,CART 3" && L.slots[8 + 4].name.trim() === "MY BELL"
-    && !L.slots[8 + 3].used && js(Array.from(F.unpack(g.packed))) === js(Array.from(pb.voices[2].v)) && puts === 2 + Math.ceil(3472 / 256),
+  ok(r0 === 0 && L.slots.slice(F.FACTORY_PK.length, F.FACTORY_PK.length + 3).map((x) => x.name.trim()).join() === "CART 1,CART 2,CART 3" && L.slots[F.FACTORY_PK.length + 4].name.trim() === "MY BELL"
+    && !L.slots[F.FACTORY_PK.length + 3].used && js(Array.from(F.unpack(g.packed))) === js(Array.from(pb.voices[2].v)) && puts === 2 + Math.ceil(3472 / 256),
   "cart: 3 voices -> B1-B3 in one write (B2 replaced, B5 kept, B4 still empty)");
   const all = pb.voices.slice(0, 27).map((x) => F.pack(x.v));
   const rAll = await E.fm6CartWrite(rq, all);
   L = E.parse[C.FM6_LIST](await rq(E.req.fm6List()));
   let tooMany = "";
   try { await E.fm6CartWrite(rq, pb.voices.map((x) => F.pack(x.v))); } catch (e) { tooMany = e.message; }
-  ok(rAll === 0 && L.slots.slice(8).every((x, k) => x.used && x.name.trim() === `CART ${k + 1}`) && /32 voices/.test(tooMany),
+  ok(rAll === 0 && L.slots.slice(F.FACTORY_PK.length).every((x, k) => x.used && x.name.trim() === `CART ${k + 1}`) && /32 voices/.test(tooMany),
     "cart: the first 27 of a 32-voice cartridge fill B1-B27; 32 at once refused");
   const info = E.parse[C.INFO](await rq(E.req.info()));
   const A = await E.backupCapture(rq, info);
@@ -1207,12 +1207,12 @@ async function editorCart() {
     && E.fm6CartSlots(fake, 3, 30) === null && E.fm6CartSlots(fake, 31, "free") === null && E.fm6CartSlots(fake, 30, "free").length === 30,
   "cart: preset slots: the first free ones, or from a slot; null when they do not fit");
   const base = Array.from({ length: info.pcount }, (_, i) => i % 3);
-  const pr = E.fm6CartPreset(info, base, 8, 4, "  BRASS 1   "), pr0 = E.fm6CartPreset(info, base, 8, 0, "");
+  const pr = E.fm6CartPreset(info, base, F.FACTORY_PK.length, 4, "  BRASS 1   "), pr0 = E.fm6CartPreset(info, base, F.FACTORY_PK.length, 0, "");
   ok(pr.engine === 9 && pr.name === "BRASS 1" && pr.p.length === 71 && pr.p[info.pe0 + 7] === 12 && pr.p[info.pe0 + 6] === base[info.pe0 + 6]
-    && pr.p[0] === base[0] && pr0.name === "FM6 B1" && pr0.p[info.pe0 + 7] === 8, "cart: a preset = FM6, the voice's name, PTCH = its B slot, the rest as given");
+    && pr.p[0] === base[0] && pr0.name === "FM6 B1" && pr0.p[info.pe0 + 7] === F.FACTORY_PK.length, "cart: a preset = FM6, the voice's name, PTCH = its B slot, the rest as given");
   const ul = await E.bank.list(rq);
   const free = E.fm6CartSlots(ul, 3, "free");
-  const ups = free.map((s, i) => ({ slot: s, pt: E.fm6CartPreset(info, base, 8, i, pb.voices[i].name) }));
+  const ups = free.map((s, i) => ({ slot: s, pt: E.fm6CartPreset(info, base, F.FACTORY_PK.length, i, pb.voices[i].name) }));
   m.sim.play(true);
   const u3 = await E.fm6CartPresets(rq, ups);
   m.sim.play(false);
