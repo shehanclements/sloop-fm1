@@ -118,6 +118,34 @@ PATCHES = [
         op(ol=0),
         op(ol=0)],
         fb=0, lpms=0)),
+
+    # NIGHTSHIFT originals, appended after upstream F1..F8 factory slots.
+    ("NS SUB", voice("NS SUB", 32, [
+        op(r=(99, 99, 99, 99), l=(99, 99, 99, 0), ol=99),
+        op(ol=0), op(ol=0), op(ol=0), op(ol=0), op(ol=0)], fb=0, lpms=0)),
+    ("NS REESE", voice("NS REESE", 5, [
+        op(r=(99, 99, 82, 99), l=(99, 92, 88, 0), ol=99, det=9),
+        op(r=(99, 99, 86, 99), l=(99, 88, 82, 0), ol=84, fc=1, det=8),
+        op(r=(99, 99, 84, 99), l=(99, 92, 86, 0), ol=96, det=10),
+        op(r=(99, 99, 88, 99), l=(99, 86, 80, 0), ol=82, fc=1, det=7),
+        op(r=(99, 99, 86, 99), l=(99, 90, 84, 0), ol=94, det=6),
+        op(r=(99, 99, 90, 99), l=(99, 84, 78, 0), ol=80, fc=1, det=9)],
+        fb=3, lfs=34, lfd=42, lpmd=2, lfw=4, lpms=3)),
+    ("NS GRIME", voice("NS GRIME", 5, [
+        op(r=(99, 90, 70, 99), l=(99, 90, 84, 0), ol=99, det=9),
+        op(r=(99, 70, 48, 99), l=(99, 94, 70, 0), ol=92, fc=2, det=8),
+        op(r=(99, 92, 72, 99), l=(99, 88, 82, 0), ol=96, det=10),
+        op(r=(99, 66, 42, 99), l=(99, 92, 66, 0), ol=90, fc=3, det=7),
+        op(r=(99, 88, 68, 99), l=(99, 86, 80, 0), ol=94, det=6),
+        op(r=(99, 62, 38, 99), l=(99, 90, 62, 0), ol=88, fc=2, det=9)],
+        fb=6, lfs=32, lfd=54, lpmd=5, lfw=4, lpms=3)),
+    ("NS UKG STB", voice("NS UKG STB", 32, [
+        op(r=(99, 75, 42, 70), l=(99, 94, 0, 0), ol=96, det=8),
+        op(ol=0),
+        op(r=(99, 72, 38, 68), l=(99, 88, 0, 0), ol=82, fc=2, det=7),
+        op(ol=0),
+        op(r=(99, 70, 35, 65), l=(99, 82, 0, 0), ol=78, fc=3, det=9),
+        op(ol=0)], fb=1, lfs=35, lfd=20, lpmd=0, lpms=1)),
 ]
 
 
