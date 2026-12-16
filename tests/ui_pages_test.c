@@ -861,29 +861,14 @@ int main(int argc, char **argv)
             settings.palette = 4; theme_on = 0; palette_set(4);
             encs[panel.enc[EN_K1]] = 1; frame();      /* no theme: MONO -> GREEN, as ever */
             ok = settings.palette == 0u && !theme_on;
-            printf("THEME STAGE GREEN: ok=%d palette=%u on=%u\\n", ok, settings.palette, theme_on);
             settings.palette = 4; palette_set(4);
             theme = th; theme_valid = 1;
             encs[panel.enc[EN_K1]] = 1; frame();      /* MONO -> NIGHT */
             ok &= !theme_on && settings.palette == 5u && pal[0] == PALETTES[5].c[0];
-            printf("THEME STAGE NIGHT: ok=%d palette=%u on=%u p0=%04x expected=%04x\\n", ok, settings.palette, theme_on, pal[0], PALETTES[5].c[0]);
             encs[panel.enc[EN_K1]] = 1; frame();      /* NIGHT -> SUNSET */
-            printf("THEME CHECK: on=%u palette=%u p0=%04x/%04x p4=%04x/%04x bg=%04x/%04x te0=%04x/%04x te3=%04x/%04x mid1=%04x/%04x bit30=%u name=%s hi=%04x/%04x\\n",
-                   theme_on, settings.palette, pal[0], th.c[0], pal[4], th.c[4], C_BLACK, th.bg,
-                   TE_COL[0], th.trk[0], TE_COL[3], th.trk[3], TE_MID[1], rgb565_scale(th.trk[1], 2, 3),
-                   (unsigned)(lights_word() >> 30 & 1u), mi_value(MI_COLOR, &(uint16_t){0}), th.hi, RGB(255, 255, 160));
-            {
-                unsigned mask = (theme_on != 0u) | ((settings.palette == 5u) << 1) |
-                    ((pal[0] == th.c[0]) << 2) | ((pal[4] == th.c[4]) << 3) |
-                    ((C_BLACK == th.bg) << 4) | ((TE_COL[0] == th.trk[0]) << 5) |
-                    ((TE_COL[3] == th.trk[3]) << 6) |
-                    ((TE_MID[1] == rgb565_scale(th.trk[1], 2, 3)) << 7) |
-                    (((lights_word() >> 30) & 1u) << 8) |
-                    ((!strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET")) << 9) |
-                    ((th.hi == RGB(255, 255, 160)) << 10);
-                printf("THEME MASK: %03x (expected 7ff)\\n", mask);
-                ok &= mask == 0x7ffu;
-            }
+            ok &= theme_on && settings.palette == 5u && pal[0] == th.c[0] && pal[4] == th.c[4] && C_BLACK == th.bg &&
+                  TE_COL[0] == th.trk[0] && TE_COL[3] == th.trk[3] && TE_MID[1] == rgb565_scale(th.trk[1], 2, 3) &&
+                  (lights_word() >> 30 & 1u) && !strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET") && th.hi == RGB(255, 255, 160);
             ui.force = 1; frame(); ppm("menu-theme");
             ui.menu = 0; go_home(); ui.force = 1; frame(); frame(); ppm("tracks-theme");   /* (a page in the theme) */
             open_family(FAM_EDIT); ui.force = 1; frame(); frame(); ppm("edit-theme");
@@ -899,7 +884,7 @@ int main(int argc, char **argv)
                     l.c[k] = PALETTES[0].c[4 - k];
                 l.bg = 0xFFFFu, l.hi = 0u;
                 l.crc = st_crc32(&l, 36u);
-                { int light_ok = theme_check(&l); printf("THEME STAGE LIGHT: valid=%d\\n", light_ok); ok &= light_ok; }
+                ok &= theme_check(&l);
                 theme = l; palette_set(settings.palette);
                 ui.menu = 1; ui.menu_sel = MI_COLOR; ui.force = 1; frame(); ppm("menu-theme-light");
                 ui.menu = 0; go_home(); ui.force = 1; frame(); frame(); ppm("tracks-theme-light");
@@ -910,7 +895,6 @@ int main(int argc, char **argv)
             ui.menu = 1; ui.menu_sel = MI_COLOR; ui.force = 1; frame();
             lights_from_word(lights_word());
             ok &= theme_on == 1u;
-            printf("THEME STAGE RETURN: ok=%d on=%u\\n", ok, theme_on);
             encs[panel.enc[EN_K1]] = -1; frame();     /* SUNSET -> NIGHT */
             ok &= !theme_on && settings.palette == 5u && pal[0] == PALETTES[5].c[0];
             encs[panel.enc[EN_K1]] = -1; frame();     /* NIGHT -> MONO */
@@ -921,9 +905,6 @@ int main(int argc, char **argv)
             encs[panel.enc[EN_K1]] = 1; frame();      /* MONO -> NIGHT */
             encs[panel.enc[EN_K1]] = 1; frame();      /* NIGHT -> SUNSET */
             ok &= theme_on && pal[2] == th.c[2];
-            printf("NIGHT theme diagnostic: on=%u valid=%u palette=%u pal2=%04x expected2=%04x bg=%04x expectedbg=%04x te0=%04x expectedte0=%04x bit30=%u name=%s hi=%04x\n",
-                   theme_on, theme_valid, settings.palette, pal[2], th.c[2], C_BLACK, th.bg, TE_COL[0], th.trk[0],
-                   (unsigned)(lights_word() >> 30 & 1u), mi_value(MI_COLOR, &(uint16_t){0}), C_WHITE);
             theme_valid = 0;                          /* (gone: the editor removed it) */
             palette_set(settings.palette);
             ok &= pal[4] == PALETTES[settings.palette].c[4] && strcmp(mi_value(MI_COLOR, &(uint16_t){0}), "SUNSET");
