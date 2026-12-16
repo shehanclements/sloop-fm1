@@ -345,13 +345,16 @@ int main(int argc, char **argv)
         check("keys: AUTO count, an empty slot plays BREAK, USR1", ok, 0);
         /* NIGHTSHIFT AMEN AUTO: load the actual factory preset against the uploaded USR1 loop. */
         host_tracks_init();
+        memset(t->v, 0, sizeof t->v);                   /* clear voices left by earlier key assertions */
         host_preset(t, ENGI_SLICE, 4);
         ok = t->p[P_E0] == 1 && t->p[P_E1] == SLC_DIV_AUTO;
-        /* Use a fresh note: earlier assertions may still have voices active in the host harness. */
         trk_note_on(t, 80, 100);                         /* 20 mod 20 AUTO slices -> first detected slice */
         v = voice_of(t, 80);
         ok &= v && ((uint32_t)v->s[4] & 3u) == 1u && v->ph[0] == slc_usr[0].apos[0];
-        check("AMEN AUTO: factory preset loads USR1 and plays its first detected slice", ok, 0);
+        check("AMEN AUTO: factory preset loads USR1 and plays its first detected slice", ok,
+              "SRC=%d DIV=%d voice-source=%u phase=%u expected=%u",
+              t->p[P_E0], t->p[P_E1], v ? (uint32_t)v->s[4] & 3u : 99u,
+              v ? v->ph[0] : 0u, slc_usr[0].apos[0]);
         ok = 1;
         song.octave = 0;
         t->p[P_E0] = 0;
