@@ -235,7 +235,7 @@ UI_SMALL static void graph_chop(const track_t *t, uint16_t c)
     const slc_src_t *src;
     uint8_t used[SLC_AUTO];
     uint32_t source = (uint32_t)t->p[P_E0] & 7u, div = (uint32_t)clamp(t->p[P_E1], 0, SLC_DIV_AUTO);
-    uint32_t n, i, j, len, start;
+    uint32_t n, i, j, len, start, focus;
     char b[16], u[8];
     const char *unit = "";
     src = slc_get(source);
@@ -253,6 +253,12 @@ UI_SMALL static void graph_chop(const track_t *t, uint16_t c)
     memset(used, 0, sizeof used);
     len = (uint32_t)clamp(t->p[P_SLEN], 1, NSTEP);
     start = (uint32_t)t->p[P_E2] % n;
+    focus = start;
+    if (song.playing && t->seq_idx < len && step_on(&t->step[t->seq_idx]) && t->step[t->seq_idx].n) {
+        int32_t k = ((int32_t)t->step[t->seq_idx].note[0] - SLC_BASE - t->p[P_ROOT] + t->p[P_E2]) % (int32_t)n;
+        if (k < 0) k += (int32_t)n;
+        focus = (uint32_t)k;
+    }
     for (i = 0; i < len; i++) {
         const step_t *st = &t->step[i];
         for (j = 0; j < st->n && j < 4u; j++) {
@@ -274,7 +280,7 @@ UI_SMALL static void graph_chop(const track_t *t, uint16_t c)
         cv_rect(x, y, 12, 30, C_LINE);
         cv_text(x + (i < 9u ? 4 : 1), y + 2, &FONT_S, b, used[i] ? c : C_DIM);
         cv_rect(x + 2, y + 27 - h, 8, h, used[i] ? c : TE_G2);
-        if (i == start) {
+        if (i == focus) {
             cv_rect(x - 1, y - 1, 14, 1, C_WHITE);
             cv_rect(x - 1, y + 30, 14, 1, C_WHITE);
             cv_rect(x - 1, y - 1, 1, 32, C_WHITE);
@@ -284,7 +290,7 @@ UI_SMALL static void graph_chop(const track_t *t, uint16_t c)
     fmt_int(b, (int32_t)start + 1);
     cv_text(4, 96, &FONT_S, "START", C_GRAY);
     cv_text(43, 96, &FONT_S, b, C_WHITE);
-    cv_text(86, 96, &FONT_S, "C4 = START", C_DIM);
+    cv_text(86, 96, &FONT_S, song.playing ? "PLAYHEAD" : "C4 = START", C_DIM);
     cv_text(184, 96, &FONT_S, "USED", C_GRAY);
     {
         uint32_t total = 0;
