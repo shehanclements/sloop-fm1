@@ -347,8 +347,9 @@ int main(int argc, char **argv)
         host_tracks_init();
         host_preset(t, ENGI_SLICE, 4);
         ok = t->p[P_E0] == 1 && t->p[P_E1] == SLC_DIV_AUTO;
-        trk_note_on(t, 60, 100);
-        v = voice_of(t, 60);
+        /* Use a fresh note: earlier assertions may still have voices active in the host harness. */
+        trk_note_on(t, 80, 100);                         /* 20 mod 20 AUTO slices -> first detected slice */
+        v = voice_of(t, 80);
         ok &= v && ((uint32_t)v->s[4] & 3u) == 1u && v->ph[0] == slc_usr[0].apos[0];
         check("AMEN AUTO: factory preset loads USR1 and plays its first detected slice", ok, 0);
         ok = 1;
