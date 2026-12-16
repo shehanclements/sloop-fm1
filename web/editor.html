@@ -3199,7 +3199,7 @@ function makeMockDevice(opt = {}) {
     if (demo && pr.pat && seqEmpty()) loadPattern(pr.pat - 1);
     if (st.engine === FM6_E) fm6Slot(st.tracks[st.sel], st.p[P_E0 + 7]);   /* eng_fm6.c fm6_track_loaded: the slot's patch */
   }
-  /* PTCH value s -> the track's patch: F1..F8 the factory, B1..B27 the bank (empty: the init voice) */
+  /* PTCH value s -> the track's patch: F1..F12 the factory, B1..B27 the bank (empty: the init voice) */
   function fm6Slot(t, s) {
     const nf = FM6.FACTORY_PK.length;
     t.fm6 = (s < nf ? FM6.FACTORY_PK[s] : st.fm6bank[s - nf] || FM6.INIT_PK).slice();
@@ -9494,7 +9494,7 @@ const fm6Track = () => (dev && dev.sel != null ? dev.sel : 0);
 const fm6SlotName = (i) => (i < dev.fm6.factory ? "F" : "B") + (i < dev.fm6.factory ? i + 1 : i - dev.fm6.factory + 1);
 const FM6_WAVES = ["TRI", "SAW-", "SAW+", "SQR", "SIN", "S&H"];
 const FM6_CURVES = ["-LIN", "-EXP", "+EXP", "+LIN"];
-/* the names the device shows for ALG (PAT, 1..32) and PTCH (F1..F8, B1..B27): DESC sends none for F_INT */
+/* the names the device shows for ALG (PAT, 1..32) and PTCH (F1..F12, B1..B27): DESC sends none for F_INT */
 function fm6Names(d = dev) {
   if (!d || !d.pdesc || !d.info || !d.dump || d.dump.engine !== (d.info.engines || []).indexOf("FM6") || !d.fm6) return;
   const pe0 = d.info.pe0, alg = d.pdesc[pe0], ptch = d.pdesc[pe0 + 7];
