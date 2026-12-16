@@ -23,7 +23,7 @@ Planned work, in order:
 
 ## Verified development progress (16 December 2026)
 
-The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` has passed on the development branch at commit `143912692e42ab76b82d03c6e6d0952f50f5d08c`, including the target FM-1 build, static target DSP-budget gate, sanitizer-backed SLICE tests, and the complete NIGHTSHIFT-enabled host regression. The web regression passed, including the chop hit-detection, tap snapping, valid and invalid grid handling, slice export and slot-fit cases. Playwright browser checks remain skipped because Playwright is not installed.
+The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` has passed on the development branch at commit `ced436b49e310f58e347a91de2b2cff2285eb0dd`, including the target FM-1 build, static target DSP-budget gate, sanitizer-backed SLICE tests, and the complete NIGHTSHIFT-enabled host regression. The web regression passed, including the chop hit-detection, tap snapping, valid and invalid grid handling, slice export and slot-fit cases. Playwright browser checks remain skipped because Playwright is not installed.
 
 Verified SLICE behaviour:
 
