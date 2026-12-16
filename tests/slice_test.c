@@ -343,6 +343,13 @@ int main(int argc, char **argv)
         trk_note_on(t, 63, 100);
         ok &= (v = voice_of(t, 63)) && ((uint32_t)v->s[4] & 3u) == 1u && v->ph[0] == slc_usr[0].apos[3];
         check("keys: AUTO count, an empty slot plays BREAK, USR1", ok, 0);
+        /* NIGHTSHIFT AMEN AUTO: use the uploaded USR1 break; empty-slot fallback is tested above. */
+        host_tracks_init();
+        host_preset(&trk[0], ENGI_SLICE, 4);
+        trk_note_on(&trk[0], 60, 100);
+        v = voice_of(&trk[0], 60);
+        check("AMEN AUTO: defaults to USR1 and starts at its first detected slice",
+              v && ((uint32_t)v->s[4] & 7u) == 1u && v->ph[0] == slc_usr[0].apos[0], 0);
         ok = 1;
         song.octave = 0;
         t->p[P_E0] = 0;
