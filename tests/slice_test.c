@@ -343,9 +343,14 @@ int main(int argc, char **argv)
         trk_note_on(t, 63, 100);
         ok &= (v = voice_of(t, 63)) && ((uint32_t)v->s[4] & 3u) == 1u && v->ph[0] == slc_usr[0].apos[3];
         check("keys: AUTO count, an empty slot plays BREAK, USR1", ok, 0);
-        /* NIGHTSHIFT AMEN AUTO: USR1 + onset detection; playback and empty-slot fallback are tested above. */
-        check("AMEN AUTO: factory preset selects USR1 and AUTO",
-              SLICE_PRESETS[4].e[0] == 1 && SLICE_PRESETS[4].e[1] == SLC_DIV_AUTO, 0);
+        /* NIGHTSHIFT AMEN AUTO: load the actual factory preset against the uploaded USR1 loop. */
+        host_tracks_init();
+        host_preset(t, ENGI_SLICE, 4);
+        ok = t->p[P_E0] == 1 && t->p[P_E1] == SLC_DIV_AUTO;
+        trk_note_on(t, 60, 100);
+        v = voice_of(t, 60);
+        ok &= v && ((uint32_t)v->s[4] & 3u) == 1u && v->ph[0] == slc_usr[0].apos[0];
+        check("AMEN AUTO: factory preset loads USR1 and plays its first detected slice", ok, 0);
         ok = 1;
         song.octave = 0;
         t->p[P_E0] = 0;
