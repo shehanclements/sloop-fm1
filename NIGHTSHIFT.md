@@ -21,9 +21,9 @@ Planned work, in order:
 4. Apply the NIGHTSHIFT visual identity without compromising readability on the FM-1 display.
 5. Validate performance, memory use, sample handling, persistence, MIDI and installation/recovery on real hardware.
 
-## Verified development progress (16 December 2026)
+## Verified development progress (18 December 2026)
 
-The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` has passed on the development branch at commit `ced436b49e310f58e347a91de2b2cff2285eb0dd`, including the target FM-1 build, static target DSP-budget gate, sanitizer-backed SLICE tests, and the complete NIGHTSHIFT-enabled host regression. The web regression passed, including the chop hit-detection, tap snapping, valid and invalid grid handling, slice export and slot-fit cases. Playwright browser checks remain skipped because Playwright is not installed.
+The dedicated GitHub Actions workflow `NIGHTSHIFT slice host test` passed on the development branch at commit `19fec4680e4c35777e9657ccafde1fd37877c6ca` (run [49799143669](https://github.com/shehanclements/sloop-fm1/actions/runs/49799143669)). Both the target FM-1 build and the complete NIGHTSHIFT-enabled host regression passed, including the static target DSP-budget gate and sanitizer-backed SLICE tests. The web regression passed, including chop hit-detection, tap snapping, valid and invalid grid handling, slice export and slot-fit cases. Playwright browser checks remain skipped because Playwright is not installed.
 
 Verified SLICE behaviour:
 
@@ -41,8 +41,8 @@ The NIGHTSHIFT neon palette has been added as an appended option, preserving the
 
 ## Remaining release gates
 
-- Review and resolve the target DSP budget warnings with a trustworthy measurement or a more accurate static analysis.
-- Run the full host regression suite with SLICE enabled and review the golden-render / CPU baselines before enabling it in the standard configuration.
+- Validate the static DSP budget model against real-device timing; the CI gate is blocking and uses a reviewed NIGHTSHIFT-specific baseline.
+- Continue expanding the on-device break workflow and validate the browser editor in a real browser (Playwright is not installed in CI).
 - Check the FM-1 hardware revision and read the flash JEDEC ID before choosing an install package.
 - Verify physical sample upload, persistence, display workflow, MIDI, audio timing and recovery on the actual device.
 
