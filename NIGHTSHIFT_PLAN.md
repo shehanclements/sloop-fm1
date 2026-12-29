@@ -51,9 +51,10 @@ Primary musical focus: grime, UK garage, jungle / drum & bass, techno and electr
 - [ ] Verify display readability on the physical FM-1 and complete a reproducible firmware build.
 
 ### M2 — Groove workflow
-- Audit existing sequencer, arranger, project and editor support.
-- Identify gaps for grime / UKG / jungle workflows.
-- Add one feature at a time with regression coverage.
+- [x] Audit the existing sequencer, arranger, sample slicer, SLICER insert and synthesis engines (see NIGHTSHIFT_ENGINE_AUDIT.md).
+- [x] Add UKG BASS and JUNGLE REESE factory sounds and expose them in the preset browser.
+- [ ] Run the host regression suite, including preset-browser coverage, and validate the target build.
+- [ ] Identify and implement the next high-value breakbeat performance gap with regression coverage.
 
 ### M3 — Breakbeat and sample workflow
 - Audit the existing SAMPLE, GRAIN and SLICER engines and sample memory limits.
