@@ -45,9 +45,10 @@ Primary musical focus: grime, UK garage, jungle / drum & bass, techno and electr
 - Record exact build commands, tool versions and any failures.
 
 ### M1 — NIGHTSHIFT identity
-- Add a theme / palette specification.
-- Map existing screen and editor theme mechanisms.
-- Implement the smallest reversible UI skin change and verify display readability.
+- [x] Map the existing screen palette and editor theme mechanisms.
+- [x] Add a built-in NIGHT palette (deep indigo through electric cyan).
+- [x] Change the on-device About identity and firmware version to NIGHTSHIFT 0.1.0.
+- [ ] Verify display readability on the physical FM-1 and complete a reproducible firmware build.
 
 ### M2 — Groove workflow
 - Audit existing sequencer, arranger, project and editor support.
