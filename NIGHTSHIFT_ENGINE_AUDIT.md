@@ -30,6 +30,7 @@ This audit records the existing SLOOP/Felucca capabilities inspected before exte
   - `UKG BASS`: square-wave, mono/legato bass with restrained detune, filter resonance and glide.
   - `JUNGLE REESE`: detuned saw bass with filter modulation and drive.
 - Added both presets to the preset browser's `BANK` table in `ui.c`. The existing `tests/ui_pages_test.c` checks that every engine preset is represented exactly once, so this table must remain in sync with engine preset additions.
+- Added `AMEN GATE` to the SLICE engine: 16-slice BREAK source, gated playback, softened decay/tone and a restrained FX send. It is exposed in the preset browser. This gives the built-in break a ready-to-play chopped/gated starting point without adding another sample buffer or DSP engine.
 
 ## Validation status and next engineering work
 
