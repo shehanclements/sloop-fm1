@@ -136,6 +136,9 @@ static const preset_t ANALOG_PRESETS[] = {
     /* drum & bass: two detuned saws, slowly moving filter */
     {"REESE", {0, 22, 64, 0, 56, 22, 36, 40}, {0, 70, 118, 28}, 0, 1, FX(0, 22, 0, 6), XP(P_LRATE + 1, 22, P_LD_FLT + 1, 10, P_TRANS + 1, -24)},
     {"WOBBLE", {0, 9, 64, 0, 38, 72, 62, 30}, {0, 64, 127, 22}, 0, 1, FX(10, 0, 0, 4), XP(P_LRATE + 1, 74, P_LD_FLT + 1, 40, P_TRANS + 1, -24)},
+    /* NIGHTSHIFT: compact, mono-ready bass voices tuned for UKG and jungle patterns. */
+    {"UKG BASS", {1, 5, 38, 0, 54, 42, 34, 48}, {0, 62, 92, 24}, 0, 1, FX(4, 0, 8, 6), XP(P_GLIDE + 1, 38, P_GLMODE + 1, 1, P_TRANS + 1, -24)},
+    {"JUNGLE REESE", {0, 28, 76, 0, 58, 38, 46, 42}, {0, 66, 112, 28}, 0, 1, FX(4, 12, 0, 8), XP(P_LRATE + 1, 34, P_LD_FLT + 1, 18, P_TRANS + 1, -24)},
     /* west coast: a square bass that slides, the high sine-ish lead with a delayed vibrato */
     {"FUNK BASS", {1, 6, 50, 0, 50, 30, 22, 64}, {0, 55, 62, 20}, 30, 1, FX(0, 0, 0, 4), XP(P_GLIDE + 1, 50, P_GLMODE + 1, 1, P_TRANS + 1, -24)},
     {"G-FUNK LD", {2, 0, 0, 0, 92, 0, 10, 64}, {6, 70, 112, 46}, 0, 1, FX(0, 0, 28, 30),
